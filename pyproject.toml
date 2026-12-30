@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lyapunov-spectral-ssm"
+version = "0.1.0"
+description = "Gauge-Free Projective Holonomy Scans (CPQCH-MGH), Centerless Spinor-SO(5), Exact O(1) Non-Abelian Premise Surgery (NA-RATTI), and Unclamped Lyapunov Scans for NC^1 State Tracking."
+authors = [{ name = "Thiago Maceno Rocha Goulart" }]
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+llm = ["transformers>=4.45", "accelerate>=0.34"]
+plots = ["matplotlib>=3.8"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["lyapunov_ssm*"]
