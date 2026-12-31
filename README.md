@@ -1,15 +1,15 @@
 # lyapunov-spectral-ssm
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25805881.svg)](https://doi.org/10.5281/zenodo.25805881) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25805881.svg)](https://doi.org/10.5281/zenodo.25805881) [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25838101.svg)](https://doi.org/10.5281/zenodo.25838101) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Strictly unclamped geometric state-space scans for $\mathsf{NC}^1$-complete combinatorial state tracking, uniting two standalone companion research manuscripts in one shared library:
 
 1. **Paper 1 (v1.0.0) — Gauge-Free Projective Holonomy Scans & Exact Premise Surgery:** `CPQCH-MGH`, centerless real `Spinor-SO(5)`, exact $O(1)$ non-Abelian premise surgery (`NA-RATTI`), semigroup-reset adjoint memory (`Adjoint SR-PHA`), and unclamped Lyapunov-stabilized scans (`Lyap-Scan`) achieving `100.0 ± 0.0%` zero-shot extrapolation up to $S_6$ ($720$ states, $T=16{,}384$) and `0-ULP` `int64` execution at $T=100\text{K}$.
-2. **Paper 2 (Companion Preprint, Zenodo DOI pending) — Factorial-Scale Slot Holonomy, Multi-Register Program Execution, & Unified Homotopy:** `FactoredSlotHolonomySSM` ($O(Kn^2)$ learned orthonormal object-slot probes with full wreath-product $`U(1) \wr S_n`$ gauge invariance, `2.20e18x` compression at $S_{20}$ = $2.43 \times 10^{18}$ states, `100.0 ± 0.0%` across `32` trajectories × $T=16{,}384$), `FactoredSRPHA` (exact binary `sparsemax` semigroup resets on $`n \in \{12, 20\}`$ multi-register pointer programs at $T=4{,}096$), and `UnifiedCPQCHSSM` (per-head CE-gated Linear-to-Born homotopy unifying sparse $m=8$ and Coxeter $S_5$ at `100.0 ± 0.0%` while annihilating the $\mathbb{Z}_2$ parity-twist obstruction in $SO(5)$).
+2. **Paper 2 (v1.0.0) — Factorial-Scale Slot Holonomy, Multi-Register Program Execution, & Unified Homotopy:** `FactoredSlotHolonomySSM` ($O(Kn^2)$ learned orthonormal object-slot probes with full wreath-product $`U(1) \wr S_n`$ gauge invariance, `2.20e18x` compression at $S_{20}$ = $2.43 \times 10^{18}$ states, `100.0 ± 0.0%` across `32` trajectories × $T=16{,}384$), `FactoredSRPHA` (exact binary `sparsemax` semigroup resets on $`n \in \{12, 20\}`$ multi-register pointer programs at $T=4{,}096$), and `UnifiedCPQCHSSM` (per-head CE-gated Linear-to-Born homotopy unifying sparse $m=8$ and Coxeter $S_5$ at `100.0 ± 0.0%` while annihilating the $\mathbb{Z}_2$ parity-twist obstruction in $SO(5)$).
 
 > **Why another state-space scan?** Constant-depth Transformers and diagonal SSMs lie inside $\mathsf{TC}^0$ and fail to extrapolate on non-solvable group word problems ($`A_5, S_5, S_6, \dots, S_{20}`$), while even naive complex unitary scans plateau at `43.6%` at $T=16{,}384$ because central $U(1)$ phases wind around $S^1$ and FP32 rounding drifts off the unitary manifold. `lyapunov-spectral-ssm` resolves these obstructions step by step—from $720$ states to $2.43 \times 10^{18}$ states and imperative register programs—with **zero** `.clamp()` or `.clip()` calls anywhere in the codebase.
 
-See the [Zenodo Preprint for Paper 1 (v1.0.0)](https://doi.org/10.5281/zenodo.25805881) (Concept DOI: [`10.5281/zenodo.25805880`](https://doi.org/10.5281/zenodo.25805880)) and the companion Paper 2 preprint ([`paper2/main.pdf`](paper2/main.pdf), [`PAPER2.md`](PAPER2.md), [`paper2/main.tex`](paper2/main.tex)) for the complete mathematical formulations, proofs, and ablation analyses.
+See the [Zenodo Preprint for Paper 1 (v1.0.0)](https://doi.org/10.5281/zenodo.25805881) (Concept DOI: [`10.5281/zenodo.25805880`](https://doi.org/10.5281/zenodo.25805880)) and the [Zenodo Preprint for Paper 2 (v1.0.0)](https://doi.org/10.5281/zenodo.25838101) (Concept DOI: [`10.5281/zenodo.25838100`](https://doi.org/10.5281/zenodo.25838100); [`paper2/main.pdf`](paper2/main.pdf), [`PAPER2.md`](PAPER2.md), [`paper2/main.tex`](paper2/main.tex)) for the complete mathematical formulations, proofs, and ablation analyses.
 
 ---
 
@@ -18,7 +18,7 @@ See the [Zenodo Preprint for Paper 1 (v1.0.0)](https://doi.org/10.5281/zenodo.25
 | Preprint | Zenodo DOI | Manuscript | Readable Mirror | LaTeX / BibTeX | Automated Verification |
 |---|---|---|---|---|---|
 | **Preprint 1:** *Gauge-Free Projective Holonomy Scans for Non-Solvable State Tracking and Exact Premise Surgery* | [v1.0.0 (`10.5281/zenodo.25805881`)](https://doi.org/10.5281/zenodo.25805881) · [Concept](https://doi.org/10.5281/zenodo.25805880) | [`paper/main.pdf`](paper/main.pdf) | [`PAPER.md`](PAPER.md) | [`main.tex`](paper/main.tex) · [`references.bib`](paper/references.bib) | `441/441` JSON checks (`verify_paper_numbers.py`) |
-| **Preprint 2:** *Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking* | *Zenodo DOI pending* | [`paper2/main.pdf`](paper2/main.pdf) | [`PAPER2.md`](PAPER2.md) | [`main.tex`](paper2/main.tex) · [`references.bib`](paper2/references.bib) | `436/436` JSON checks (`verify_paper2_numbers.py`) |
+| **Preprint 2:** *Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking* | [v1.0.0 (`10.5281/zenodo.25838101`)](https://doi.org/10.5281/zenodo.25838101) · [Concept](https://doi.org/10.5281/zenodo.25838100) | [`paper2/main.pdf`](paper2/main.pdf) | [`PAPER2.md`](PAPER2.md) | [`main.tex`](paper2/main.tex) · [`references.bib`](paper2/references.bib) | `436/436` JSON checks (`verify_paper2_numbers.py`) |
 
 ---
 
@@ -313,7 +313,7 @@ lyapunov-spectral-ssm/
 ├── scripts/                 # Publication figure generators & automated manuscript verifiers (441 + 436 checks)
 ├── tests/                   # 22 CPU-only unit, AST zero-clamp, scan parity, Paper 1 & Paper 2 smoke tests
 ├── paper/                   # Paper 1 (v1.0.0): main.tex, main.pdf, references.bib, vector figures/
-├── paper2/                  # Paper 2: main.tex, main.pdf, main.bbl, references.bib, arXiv tarball, vector figures/
+├── paper2/                  # Paper 2 (v1.0.0): main.tex, main.pdf, main.bbl, references.bib, arXiv tarball, vector figures/
 ├── results/                 # Committed GPU benchmark JSON logs (Paper 1 & Paper 2)
 ├── PAPER.md                 # Readable Markdown mirror of Paper 1
 ├── PAPER2.md                # Readable Markdown mirror of Paper 2
@@ -346,16 +346,23 @@ If you build on either preprint or this repository, please cite the relevant man
 }
 ```
 
-### Paper 2 — Factorial-Scale Slot Holonomy & Unified Projective Scans (Zenodo DOI pending)
+### Paper 2 — Factorial-Scale Slot Holonomy & Unified Projective Scans (Zenodo Preprint v1.0.0)
+
+> Goulart, T. M. R. (2026). Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25838101
+
+* **Version DOI (v1.0.0):** [`10.5281/zenodo.25838101`](https://doi.org/10.5281/zenodo.25838101)
+* **Concept DOI (all versions):** [`10.5281/zenodo.25838100`](https://doi.org/10.5281/zenodo.25838100)
 
 ```bibtex
 @misc{goulart2026factoredholonomy,
-  title  = {Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking},
-  author = {Goulart, Thiago Maceno Rocha},
-  year   = {2026},
-  month  = dec,
-  note   = {Companion preprint; Zenodo DOI pending},
-  url    = {https://github.com/Tuafo/lyapunov-spectral-ssm}
+  title     = {Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking},
+  author    = {Goulart, Thiago Maceno Rocha},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25838101},
+  url       = {https://doi.org/10.5281/zenodo.25838101}
 }
 ```
 

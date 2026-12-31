@@ -1,6 +1,7 @@
 # Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking
 
 **Thiago Maceno Rocha Goulart** · [GitHub](https://github.com/Tuafo/lyapunov-spectral-ssm) · ORCID [0009-0003-1050-2012](https://orcid.org/0009-0003-1050-2012) · December 2026  
+**Zenodo Preprint (v1.0.0):** [https://doi.org/10.5281/zenodo.25838101](https://doi.org/10.5281/zenodo.25838101) · **Concept DOI (all versions):** [`10.5281/zenodo.25838100`](https://doi.org/10.5281/zenodo.25838100)  
 **Companion Paper 1 (Zenodo v1.0.0):** [https://doi.org/10.5281/zenodo.25805881](https://doi.org/10.5281/zenodo.25805881)
 
 > **Readable Markdown Mirror of [`paper2/main.tex`](paper2/main.tex)** (Bibliography: [`paper2/references.bib`](paper2/references.bib)). Every reported number is programmatically verified against [`results/paper2_breakthrough_results.json`](results/paper2_breakthrough_results.json) and [`results/paper2_program_and_s20_results.json`](results/paper2_program_and_s20_results.json) by [`scripts/verify_paper2_numbers.py`](scripts/verify_paper2_numbers.py). Strictly zero `.clamp()` / `.clip()` calls across all Python modules.
