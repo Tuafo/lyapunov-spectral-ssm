@@ -1,0 +1,659 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage[skip=6pt]{caption}
+\usepackage{placeins}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Clean self-contained macros (arXiv/Zenodo ready, pure ASCII)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\softplus}{\operatorname{softplus}}
+\newcommand{\sparsemax}{\operatorname{sparsemax}}
+\newcommand{\ReLU}{\operatorname{ReLU}}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Ugrp}{\mathrm{U}}
+\newcommand{\Ogrp}{\mathrm{O}}
+\newcommand{\uLie}{\mathfrak{u}}
+\newcommand{\suLie}{\mathfrak{su}}
+\newcommand{\soLie}{\mathfrak{so}}
+\newcommand{\Hpolar}{\mathcal{H}_{\mathrm{polar}}}
+\newcommand{\LMGH}{\mathcal{L}_{\mathrm{MGH}}}
+\newcommand{\LCE}{\mathcal{L}_{\mathrm{CE}}}
+\newcommand{\TCz}{\mathsf{TC}^0}
+\newcommand{\NCone}{\mathsf{NC}^1}
+
+\title{\textbf{Breaking the Factorial Readout Barrier and Unifying Projective Holonomy Scans for Combinatorial State Tracking}}
+
+\author{
+  Thiago Maceno Rocha Goulart \\
+  \texttt{https://github.com/Tuafo/lyapunov-spectral-ssm} \\
+  {\small ORCID: \href{https://orcid.org/0009-0003-1050-2012}{0009-0003-1050-2012}}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gauge-free projective holonomy scans (\textbf{CPQCH-MGH} and its centerless real companion \textbf{Spinor-SO(5)}; \citealp{goulart2026gauge}, Zenodo \href{https://doi.org/10.5281/zenodo.25805881}{10.5281/zenodo.25805881}) recently achieved $100.0\%$ zero-shot length extrapolation on $\NCone$-complete non-solvable group word problems up to $S_6$ ($720$ states) without hidden-state clamping. Yet two fundamental barriers blocked scaling and deployment: (i) monolithic Born-Fidelity class prototype banks scale as $O(K n! (n-1)^2)$---requiring $2.81 \times 10^{13}\text{ GB}$ of FP32 memory at $S_{20}$ ($2.43 \times 10^{18}$ states)---while global state-collision loop closure goes silent at $1/n!$ collision frequency; and (ii) \textbf{CPQCH-MGH} and \textbf{Spinor-SO(5)} exhibited complementary failures across sparse stride-$m=8$ supervision ($36.2\%$ vs.\ $100.0\%$) and high-diameter Coxeter $S_5$ ($100.0\%$ vs.\ $42.6\%$).
+
+We resolve both barriers step by step inside a strictly unclamped parallel-scan framework (AST-verified zero \texttt{.clamp()}/\texttt{.clip()} calls across all Python modules). First, we replace $O(n!)$ prototype banks with $n$ learned orthonormal object-slot probes (\textbf{FactoredSlotHolonomySSM}) whose exact Hermitian adjoint transport yields unistochastic Born transition matrices in $O(K n^2)$ readout memory ($2.20 \times 10^{18}\times$ compression at $S_{20}$), proved strictly invariant under the full wreath-product gauge group $\Ugrp(1) \wr S_n$, paired with $O(1/n)$-collision slot-factored projective loop closure and an exact binary \texttt{sparsemax} semigroup reset extension (\textbf{FactoredSRPHA}) for realistic multi-variable register execution. Second, we introduce \textbf{UnifiedCPQCHSSM}, combining multi-scale spectral-diverse initialization with per-head cross-entropy-gated Linear-to-Born homotopy continuation ($\gamma_k(t) \to 1$) that breaks the quadratic Born saddle during sparse training while preserving exact $\PU(4)$ invariance at inference, and prove a $\Z_2$ even-stride parity-twist obstruction in $\SO(5)$ that explains why projective unitary geometry dominates centerless real scans on unsupervised odd steps.
+
+Across $3$-seed local CUDA benchmarks, \textbf{FactoredSlotHolonomySSM} achieves $100.0 \pm 0.0\%$ exact full-permutation accuracy across $S_5, S_8, S_{10}$, and $S_{20}$ ($70.4\text{K}$ params) at $T=4{,}096$ and holds $100.0 \pm 0.0\%$ on an ultra-long $S_{20}$ stress test of $32$ trajectories $\times$ $T=16{,}384$ ($1{,}572{,}864$ step predictions across $3$ seeds, max drift $3.46 \times 10^{-5}$), while matched \texttt{DeltaProduct} ($n_h=4$) and \texttt{Gated DeltaNet} collapse to $0.02\%$. On realistic $n \in \{12, 20\}$ multi-register pointer programs executing \texttt{SWAP}, \texttt{ROTATE\_WINDOW}, $4\times$\texttt{NOOP}, and irreversible \texttt{RESET\_SCOPE} ($T_{\mathrm{train}}=48 \to T_{\mathrm{eval}}=4{,}096$), \textbf{FactoredSRPHA} discovers exact binary $\{0,1\}$ reset gates ($12/12$ heads on both $n=12$ and $n=20$) with zero token-role oracle and achieves $100.0 \pm 0.0\%$ exact full-register-file accuracy across both scoped and persistent $4{,}096$-step programs, whereas matched \texttt{DeltaProduct} ($\le 1.9\%$ scoped / $0.06\%$ persistent), \texttt{Gated DeltaNet} ($\le 1.7\%$ / $0.05\%$), and \texttt{Causal Transformer} ($\le 0.70\%$ / $0.05\%$) collapse. Finally, a single \textbf{UnifiedCPQCHSSM} achieves $100.0 \pm 0.0\%$ simultaneously on sparse $m=8$ (including all unsupervised odd steps at $T=4{,}096$, vs.\ $66.7 \pm 23.6\%$ for \textbf{UnifiedSpinorSO5SSM} and $0.8\%$ without homotopy) and Coxeter $S_5$ ($L=16$, $T=4{,}096$ and braid relators).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: From \texorpdfstring{$720$}{720} States to \texorpdfstring{$2.43 \times 10^{18}$}{2.43e18} States and a Single Unified Geometry}
+\label{sec:intro}
+
+Tracking the exact discrete state of a non-Abelian system across thousands of operations is a foundational litmus test for neural sequence architectures. By the Krohn--Rhodes prime decomposition theorem \citep{krohn1965algebraic} and Barrington's theorem \citep{barrington1989bounded}, word problems over non-solvable finite groups such as $A_5$ and $S_n$ ($n \ge 5$) are complete for the logarithmic-depth circuit class $\NCone$. Constant-depth log-precision Transformers \citep{vaswani2017attention,merrill2023parallelism,liu2023transformers} and selective diagonal State-Space Models (SSMs) such as S4, Mamba, and Mamba-2 \citep{gu2022efficiently,gu2024mamba,dao2024transformers,merrill2024illusion,sarrof2024expressive} lie provably inside $\TCz$, preventing exact tracking across long horizons \citep{deletang2023neural}. Even recent negative-eigenvalue and multi-Householder delta-rule recurrences---\texttt{DeltaNet} \citep{yang2024parallelizing}, \texttt{Gated DeltaNet} \citep{yang2025gated}, negative-eigenvalue linear RNNs \citep{grazzi2025unlocking}, and \texttt{DeltaProduct} \citep{siems2025deltaproduct}---collapse toward chance once sequence length outgrows training length because dissipative decay and finite Cartan--Dieudonn\'e reflection rank \citep{artin1957geometric} erode exact group orbits.
+
+In our companion preprint \citep[Paper~1; Zenodo \href{https://doi.org/10.5281/zenodo.25805881}{10.5281/zenodo.25805881}]{goulart2026gauge}, we resolved the algebraic and numerical obstructions inside complex unitary holonomy scans \citep{arjovsky2016unitary,lezcano2019cheap} without a single hidden-state clamp. Combining pole-free diagonal Pad\'e $[3/3]$ unitary transitions, an $O(\log T)$ Blelloch associative scan \citep{blelloch1990prefix} with cubic Halley--Polar chunk-carry retraction \citep{higham2008functions,nakatsukasa2010optimizing}, a $\PU(b)$-gauge-invariant Cauchy--Schwarz Born-Fidelity readout, and cross-entropy-gated projective loop closure ($\LMGH$), \textbf{CPQCH-MGH} and its centerless real companion \textbf{Spinor-SO(5)} achieved $100.0 \pm 0.0\%$ zero-shot extrapolation on $A_5$ ($60$ states), $S_5$ ($120$ states), and $S_6$ ($720$ states) up to $T=16{,}384$.
+
+Yet Paper~1 explicitly documented two structural bottlenecks---and one practical scope gap---that stood between exact finite-group holonomy scans and real combinatorial state spaces:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{The Factorial $O(n!)$ Readout and Loop-Closure Ceiling.} Paper~1's monolithic Born-Fidelity readout stores one $b \times b$ unitary prototype per group element $g \in S_n$, consuming $O(K n! (n-1)^2)$ parameters. While tractable for $S_5$ ($120$ states, $15.4\text{K}$ readout floats) and $S_6$ ($720$ states), it explodes to $2.35 \times 10^9$ parameters ($9.41\text{ GB}$ FP32) at $S_{10}$ ($3.63 \times 10^6$ states) and $7.03 \times 10^{21}$ parameters ($2.81 \times 10^{13}\text{ GB}$ FP32) at $S_{20}$ ($2.43 \times 10^{18}$ states). Worse, Paper~1's global state-collision loop closure only fires when two steps hit the exact same permutation $\pi_a = \pi_b$, an event with probability $1/20! \approx 4.1 \times 10^{-19}$ that never occurs in training.
+  \item \textbf{The Antagonistic Sparse-vs.-Coxeter Split.} Under sparse stride-$m=8$ supervision (observing only every $8$th state), Paper~1's \textbf{Spinor-SO(5)} scored $100.0\%$ while \textbf{CPQCH-MGH} stalled at $36.2 \pm 45.1\%$ due to a quadratic saddle in the Born fidelity readout. Conversely, on the high-diameter $4$-generator Coxeter presentation of $S_5$ ($L=16$), Paper~1's \textbf{CPQCH-MGH} scored $100.0\%$ while \textbf{Spinor-SO(5)} stalled at $42.6 \pm 11.9\%$ due to head co-adaptation without per-head supervision or loop closure. No single architecture dominated both regimes.
+  \item \textbf{From Pure Group Words to Realistic Program-State Execution.} Pure invertible group streams omit two hallmarks of real imperative programs: non-mutating control-flow filler (\texttt{NOOP}) and irreversible scope/frame resets (\texttt{RESET\_SCOPE}) that overwrite arbitrary register states back to canonical bindings without knowing which tokens play which role in advance.
+\end{enumerate}
+
+In this paper, we solve all three challenges from first principles---giving the concrete failure mechanism and teaching intuition before every theorem---while preserving the strict zero-clamping discipline (AST-verified zero \texttt{.clamp()}/\texttt{.clip()} calls across every Python file in the repository).
+
+\paragraph{Summary of contributions.}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Factored Equivariant Object-Slot Probes (\textbf{FactoredSlotHolonomySSM}) and Wreath-Product Gauge Invariance.} Rather than enumerating $n!$ states, we equip each unitary head $P_{t,k} \in \Ugrp(b)$ ($b \ge n$) with $n$ learned orthonormal slot probes $B_k = [u_{k,0},\dots,u_{k,n-1}] \in \Ugrp(n)$ (zero basis oracle). We prove (Theorem~\ref{thm:wreath_born}) that exact Hermitian adjoint slot transport $\Tr(Q_{k,j}^\dagger P_{t,k} Q_{k,i} P_{t,k}^\dagger) = |(B_k^\dagger P_{t,k} B_k)_{j,i}|^2$ reduces readout memory from $O(K n! (n-1)^2)$ to $O(K n^2)$ ($2.20 \times 10^{18}\times$ compression on $S_{20}$), produces unistochastic doubly stochastic transitions in the Birkhoff polytope \citep{horn1954doubly,bengtsson2005birkhoff}, and achieves exact invariance under the full wreath-product gauge group $\Ugrp(1) \wr S_n = \Ugrp(1)^n \rtimes S_n$---strictly stronger than $\PU(n)$. Paired with $O(1/n)$-collision slot-factored projective loop closure (Proposition~\ref{prop:stabilizer_mgh}), a $70.4\text{K}$-parameter model achieves $100.0 \pm 0.0\%$ exact accuracy on $S_5, S_8, S_{10}$, and $S_{20}$ at $T=4{,}096$ and $100.0 \pm 0.0\%$ across $32$ trajectories $\times$ $T=16{,}384$ ($1{,}572{,}864$ step predictions across $3$ seeds, max FP32 drift $3.46 \times 10^{-5}$), while matched \texttt{DeltaProduct} ($n_h=4$) and \texttt{Gated DeltaNet} collapse to $0.02\%$.
+  \item \textbf{Exact Binary Sparsemax Semigroup Resets (\textbf{FactoredSRPHA}) for Multi-Variable Program Execution.} Extending factored slot holonomy with a learned $2$-class Martins--Astudillo \texttt{sparsemax} reset gate \citep{martins2016from}, we prove (Proposition~\ref{prop:srpha_reset}) exact $\{0, 1\}$ boundary latching without clamping, zero-dissipation unitary preservation on non-reset segments, and basis-free identity restoration ($B_k^\dagger I_n B_k = I_n$) on \texttt{RESET\_SCOPE}. On realistic $n \in \{12, 20\}$ register-file programs (\texttt{SWAP}, \texttt{ROTATE\_WINDOW}, $4\times$\texttt{NOOP}, \texttt{RESET\_SCOPE}; $T_{\mathrm{train}}=48 \to T_{\mathrm{eval}}=4{,}096$), \textbf{FactoredSRPHA} learns exact binary reset separation ($12/12$ heads on both $n=12$ and $n=20$) with zero token-role oracle and achieves $100.0 \pm 0.0\%$ exact full-state, final-state, and pointer-query accuracy across both scoped and persistent $4{,}096$-step programs, while matched \texttt{DeltaProduct}, \texttt{Gated DeltaNet}, \texttt{Causal Transformer}, and a pure-unitary reset-free ablation all collapse.
+  \item \textbf{CE-Gated Linear-to-Born Homotopy (\textbf{UnifiedCPQCHSSM}) and the $\Z_2$ Parity-Twist Theorem.} We diagnose the sparse-$m=8$ quadratic Born saddle and introduce per-head CE-gated continuation homotopy \citep{allgower1990numerical} $\gamma_k(t) = \exp(-\alpha_{\mathrm{hom}}\,\sg(\mathrm{CE}_k^{\mathrm{ema}}))$ with multi-scale spectral-diverse initialization (Theorem~\ref{thm:homotopy}), achieving $100.0 \pm 0.0\%$ simultaneously on sparse $m=8$ (at $T=64$, $T=4{,}096$ stride-$8$, and $T=4{,}096$ all steps) and Coxeter $S_5$ ($L=16$, $T=4{,}096$ and braid relators). Simultaneously upgrading centerless real $\SO(5)$ (\textbf{UnifiedSpinorSO5SSM}) cures Paper~1's Coxeter failure ($42.6\% \to 100.0\%$), yet exposes an exact $50.0\%$ accuracy drop on unsupervised odd steps in $2/3$ seeds---which we explain from first principles via the $\Z_2$ parity-twist symmetry $J = (-I_4) \oplus (+1) \in \SO(5)$ and its exact algebraic cancellation in $\PU(4)$ (Theorem~\ref{thm:z2_parity_twist}).
+\end{enumerate}
+
+% ============================================================================
+\section{Methodology: Building Factorial-Scale and Unified Holonomy Scans Step by Step}
+\label{sec:method}
+
+We organize our architecture around four self-contained building blocks, illustrated end to end in Figure~\ref{fig:pipeline} and mapped directly to symbols in \texttt{lyapunov\_ssm/paper2.py} in Table~\ref{tab:component_map}. Every step resolves one specific algebraic, combinatorial, or optimization obstruction left open by Paper~1 \citep{goulart2026gauge}, without introducing a single \texttt{.clamp()} or \texttt{.clip()} operation anywhere in the codebase.
+
+\begin{figure}[t]
+\centering
+\small
+\fbox{\parbox{0.95\linewidth}{
+\centering
+\textbf{Discrete Token Stream $x_1, \dots, x_T$} ($S_5 \dots S_{20}$ Permutations / Multi-Register Bytecode / Sparse $m=8$ \& Coxeter $S_5$) \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Stage 1: Pole-Free Unitary Transitions \& Optional Binary Sparsemax Reset Gate} \\
+{\footnotesize Pad\'e $[3/3]$ + Halley--Polar $U_{v,k} = \Hpolar(R_{3,3}(i\,2^{-n_{\mathrm{sq}}} H_{v,k})^{2^{n_{\mathrm{sq}}}}) \in \Ugrp(b)$ (or $\SO(5)$); for programs, $r_{v,k} = \sparsemax([0, z_{v,k}])_1 \in \{0\} \cup (0,1) \cup \{1\}$} \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Stage 2: $O(\log T)$ Associative Holonomy Scan + Cubic Halley--Polar Chunk Carry ($C=128$)} \\
+{\footnotesize Unitary $P_{t,k} = U_{t,k} P_{t-1,k}$ (\texttt{blelloch\_unitary\_scan}) or semigroup-reset $P_{t,k} = (1-r_{t,k}) U_{t,k} P_{t-1,k} + r_{t,k} I_b$ (\texttt{blelloch\_affine\_scan}), FP32 drift $< 10^{-4}$ at $T=16{,}384$} \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Stage 3A (Combinatorial Scaling): Factored Object-Slot Probes ($O(Kn^2)$ Readout)} \\
+{\footnotesize Learned orthonormal frame $B_k \in \Ugrp(n)$ (zero basis oracle) $\to W_{t,k} = B_k^\dagger P_{t,k} B_k$, unistochastic Born probabilities $M_{t,k}(i \to j) = |(W_{t,k})_{j,i}|^2$ ($\Ugrp(1)\wr S_n$-invariant) + $O(1/n)$-collision slot-factored $\LMGH$} \\[3pt]
+\textbf{Stage 3B (Unified Group Scans): CE-Gated Linear-to-Born Homotopy (\textbf{UnifiedCPQCHSSM})} \\
+{\footnotesize Multi-scale spectral-diverse init (traceless $\suLie(4)$ + rank-$1$ $\pi$-reflections) + $\gamma_k(t) = e^{-\alpha_{\mathrm{hom}}\sg(\mathrm{CE}_k^{\mathrm{ema}})} \to 1.0$, escaping the sparse-$m=8$ Born saddle while keeping exact $\PU(4)$ eval invariance (killing $\Z_2$ parity twists)}
+}}
+\caption{Unified Paper-2 architecture overview. Stage~3A breaks the $O(n!)$ readout and $1/n!$ loop-closure barriers to $S_{20}$ ($2.43 \times 10^{18}$ states) and multi-register programs with exact binary \texttt{RESET\_SCOPE}; Stage~3B unifies sparse-$m=8$ and high-diameter Coxeter $S_5$ in a single $\PU(4)$ holonomy scan. All stages are strictly unclamped.}
+\label{fig:pipeline}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+\subsection{Step 1: Breaking the \texorpdfstring{$O(n!)$}{O(n!)} Readout Ceiling with Orthonormal Object-Slot Probes}
+\label{sec:factored_probes}
+
+\paragraph{Why do monolithic group prototypes fail past $S_6$?}
+In Paper~1 \citep{goulart2026gauge}, \textbf{CPQCH-MGH} predicts the group state $g_t \in S_n$ by comparing the holonomy matrix $P_{t,k} \in \Ugrp(b)$ against a bank of $n!$ learned unitary class prototypes $\{\widehat{R}_{c,k}\}_{c=1}^{n!}$. That design is algebraically clean for $S_5$ ($120$ classes) and $S_6$ ($720$ classes), where the entire group fits in megabytes. At $S_{10}$ ($3{,}628{,}800$ states) or $S_{20}$ ($2{,}432{,}902{,}008{,}176{,}640{,}000 \approx 2.43 \times 10^{18}$ states), storing one matrix per group element is physically impossible: $7.03 \times 10^{21}$ real parameters ($2.81 \times 10^{13}\text{ GB}$ in FP32) for $K=4$ heads!
+
+Yet a permutation $\pi_t \in S_n$ is not an unstructured label from $1$ to $n!$; it is a \emph{bijection} assigning each of $n$ distinguishable objects (or memory registers) $i \in \{0, \dots, n-1\}$ to a destination slot $j = \pi_t(i) \in \{0, \dots, n-1\}$ \citep{sagan2001symmetric,locatello2020object}. If we represent the $n$ object slots as $n$ mutually orthogonal rank-$1$ quantum states inside $\C^b$ ($b \ge n$, default $b = n$) and let the unitary holonomy $P_{t,k} \in \Ugrp(b)$ transport them, we need only $n$ slot vectors per head instead of $n!$ global snapshots.
+
+Crucially, we do \emph{not} hardcode the standard basis $\{e_0, \dots, e_{n-1}\}$ as a basis oracle. Instead, each head $k \in \{1,\dots,K\}$ learns an unconstrained complex matrix $M_{B,k} \in \C^{b\times b}$, symmetrizes it to Hermitian $H_{B,k} = \frac{1}{2}(M_{B,k} + M_{B,k}^\dagger)$, and maps it pole-free onto the unitary manifold $\Ugrp(b)$ via squared Pad\'e $[3/3]$ plus Halley--Polar retraction \citep{higham2008functions,nakatsukasa2010optimizing}:
+\begin{equation}
+  B_k = \Hpolar\!\left(\bigl[R_{3,3}(i\, \tfrac{1}{2} H_{B,k})\bigr]^2\right) \in \Ugrp(b), \qquad
+  U_{\mathrm{probe},k} = B_k[:, :n] = [u_{k,0}, \dots, u_{k,n-1}] \in \C^{b\times n}.
+  \label{eq:probe_frame}
+\end{equation}
+Each column $u_{k,i}$ defines a rank-$1$ Hermitian slot projector $Q_{k,i} = u_{k,i} u_{k,i}^\dagger \in \operatorname{Herm}(b)$ satisfying $\Tr(Q_{k,j}^\dagger Q_{k,i}) = \delta_{i,j}$. Under holonomy evolution $P_{t,k} = U_k(x_t) P_{t-1,k} \in \Ugrp(b)$, slot projector $Q_{k,i}$ transports by exact adjoint conjugation to $P_{t,k} Q_{k,i} P_{t,k}^\dagger$. Defining the transported slot amplitude matrix
+\begin{equation}
+  W_{t,k} = U_{\mathrm{probe},k}^\dagger\, P_{t,k}\, U_{\mathrm{probe},k} \in \C^{n\times n},
+  \label{eq:slot_transport}
+\end{equation}
+the per-head and mixture factored slot logits for source object $i$ landing in destination slot $j$ are
+\begin{equation}
+  \ell_{t,k}(i \to j) = \tau\, \bigl|(W_{t,k})_{j,i}\bigr|^2, \qquad
+  \ell_t(i \to j) = \sum_{k=1}^K w_k\, \ell_{t,k}(i \to j),
+  \label{eq:slot_born_logits}
+\end{equation}
+where $w = \softmax(\alpha) \in \Delta^{K-1}$ and $\tau = \softplus(\tilde{\tau}) + 1 > 1$ (zero clamping).
+
+\begin{theorem}[Wreath-Product $\Ugrp(1)\wr S_n$ Born Gauge Invariance, Unistochasticity, and Exact Adjoint Equivalence]
+\label{thm:wreath_born}
+Let $P_{t,k} \in \Ugrp(b)$ ($b \ge n$), let $U_{\mathrm{probe},k} = [u_{k,0},\dots,u_{k,n-1}] \in \C^{b\times n}$ satisfy $U_{\mathrm{probe},k}^\dagger U_{\mathrm{probe},k} = I_n$, let $Q_{k,i} = u_{k,i} u_{k,i}^\dagger$, and define $M_{t,k}(i \to j) = |(W_{t,k})_{j,i}|^2$ with $W_{t,k} = U_{\mathrm{probe},k}^\dagger P_{t,k} U_{\mathrm{probe},k}$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+  \item \textbf{Exact Adjoint Equivalence and $O(Kn^2)$ Readout Complexity.} For all $i,j \in \{0,\dots,n-1\}$,
+  \begin{equation}
+    \Tr\!\bigl(Q_{k,j}^\dagger (P_{t,k} Q_{k,i} P_{t,k}^\dagger)\bigr)
+    = \bigl|u_{k,j}^\dagger P_{t,k} u_{k,i}\bigr|^2
+    = M_{t,k}(i \to j).
+    \label{eq:adjoint_equiv}
+  \end{equation}
+  Computing $W_{t,k}$ and all $n^2$ slot logits requires $O(K n b^2)$ scalar operations and $2 K b^2$ real probe parameters ($2 K n^2$ when $b=n$), eliminating the $O(K n! (n-1)^2)$ monolithic prototype bank completely.
+  \item \textbf{Full Wreath-Product Gauge Invariance ($\Ugrp(1)\wr S_n$).} When $b = n$ ($U_{\mathrm{probe},k} = B_k \in \Ugrp(n)$), for arbitrary per-timestep, per-head diagonal phase tori $D_L, D_R \in \Ugrp(1)^n$, transforming $P_{t,k} \mapsto (B_k D_L B_k^\dagger) P_{t,k} (B_k D_R B_k^\dagger)$ leaves $M_{t,k}(i \to j)$ and $\ell_t(i \to j)$ strictly invariant. Consequently, the readout factors through the wreath-product quotient $\Ugrp(1)^n \backslash \Ugrp(n) / \Ugrp(1)^n$, strictly generalizing scalar $\PU(n) = \Ugrp(n)/\Ugrp(1)$ invariance to arbitrary per-slot phase gauges and complex monomial representations $\rho : S_n \to \Ugrp(1)\wr S_n = \Ugrp(1)^n \rtimes S_n$.
+  \item \textbf{Unistochastic Birkhoff Polytope and Monomial Extremality.} When $b = n$, $W_{t,k} \in \Ugrp(n)$, so $M_{t,k}$ is unistochastic (hence doubly stochastic in the Birkhoff polytope $\mathcal{B}_n$; \citealp{horn1954doubly,bengtsson2005birkhoff}): $\sum_{j=0}^{n-1} M_{t,k}(i \to j) = \sum_{i=0}^{n-1} M_{t,k}(i \to j) = 1$ identically. Moreover, the monomial purity residual
+  \begin{equation}
+    \mathcal{R}_{\mathrm{mono}}(W_{t,k}) = \frac{1}{n}\sum_{i=0}^{n-1}\left(1 - \sum_{j=0}^{n-1} M_{t,k}(i \to j)^2\right) \ge 0
+    \label{eq:mono_purity}
+  \end{equation}
+  vanishes if and only if $W_{t,k} \in \Ugrp(1)\wr S_n$ is an exact complex monomial permutation matrix.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (a), substitute $Q_{k,i} = u_{k,i} u_{k,i}^\dagger$ and $Q_{k,j} = u_{k,j} u_{k,j}^\dagger$ and use cyclicity of trace:
+\[
+  \Tr\!\bigl(u_{k,j} u_{k,j}^\dagger P_{t,k} u_{k,i} u_{k,i}^\dagger P_{t,k}^\dagger\bigr)
+  = (u_{k,j}^\dagger P_{t,k} u_{k,i})\,\overline{(u_{k,j}^\dagger P_{t,k} u_{k,i})}\,\Tr(u_{k,j} u_{k,j}^\dagger)
+  = \bigl|u_{k,j}^\dagger P_{t,k} u_{k,i}\bigr|^2,
+\]
+since $\Tr(u_{k,j} u_{k,j}^\dagger) = \|u_{k,j}\|_2^2 = 1$. Multiplying $U_{\mathrm{probe},k}^\dagger P_{t,k} U_{\mathrm{probe},k}$ costs $O(nb^2 + n^2 b) = O(nb^2)$ per head, avoiding the $O(n b^3 + n^2 b^2)$ explicit projector conjugation. For (b), write $D_L = \diag(e^{i\theta_0},\dots,e^{i\theta_{n-1}})$ and $D_R = \diag(e^{i\phi_0},\dots,e^{i\phi_{n-1}})$. Because $B_k^\dagger B_k = I_n$,
+\[
+  B_k^\dagger (B_k D_L B_k^\dagger P_{t,k} B_k D_R B_k^\dagger) B_k
+  = D_L W_{t,k} D_R,
+\]
+whose $(j,i)$ entry is $e^{i\theta_j} (W_{t,k})_{j,i} e^{i\phi_i}$, leaving $|(D_L W_{t,k} D_R)_{j,i}|^2 = |(W_{t,k})_{j,i}|^2$ identical. Since $\Ugrp(1)\cdot I_n \subset \Ugrp(1)^n$, scalar $\PU(n)$ invariance is a strict special case. For (c), $W_{t,k} = B_k^\dagger P_{t,k} B_k$ is a product of unitaries in $\Ugrp(n)$, so its columns and rows have unit Euclidean norm: $\sum_j |(W_{t,k})_{j,i}|^2 = \|W_{t,k} e_i\|_2^2 = 1$ and $\sum_i |(W_{t,k})_{j,i}|^2 = \|W_{t,k}^\dagger e_j\|_2^2 = 1$. Because $0 \le p_{i,j} = M_{t,k}(i\to j) \le 1$ and $\sum_j p_{i,j} = 1$, we have $\sum_j p_{i,j}^2 \le \sum_j p_{i,j} = 1$ with equality if and only if $p_{i,j}(1 - p_{i,j}) = 0$ for every $(i,j)$, i.e.\ $p_{i,j} \in \{0,1\}$. A doubly stochastic $\{0,1\}$-matrix is a permutation matrix $\Pi \in S_n$, so $|(W_{t,k})_{j,i}| = \Pi_{j,i}$, which holds iff $W_{t,k} = D \Pi \in \Ugrp(1)\wr S_n$ for some $D \in \Ugrp(1)^n$.
+\end{proof}
+
+\noindent\textit{Practical takeaway.} Instead of trying to memorize $2.43 \times 10^{18}$ distinct matrices on $S_{20}$, each head learns a single $20 \times 20$ unitary frame ($3{,}200$ readout parameters across $K=4$ heads) whose squared amplitudes automatically live in the Birkhoff polytope and cancel arbitrary per-object complex phases.
+
+% ----------------------------------------------------------------------------
+\subsection{Step 2: Slot-Factored Projective Loop Closure at \texorpdfstring{$O(1/n)$}{O(1/n)} Collision Rate}
+\label{sec:slot_mgh}
+
+\paragraph{Why does global loop closure vanish on $S_{20}$?}
+As Paper~1 proved via ablation, cross-entropy alone saturates once short-horizon margins separate, leaving tiny $1\%$ relator curvature that diffuses over $T=4{,}096\text{--}16{,}384$ steps unless explicitly crushed by projective loop closure $\LMGH$. However, Paper~1's $\LMGH$ sorts a training batch of $N$ timesteps by their full group state $\pi_t \in S_n$ and penalizes pairs where $\pi_a = \pi_b$. On $S_{20}$, the expected number of full-state collisions in a batch of $N = 2{,}304$ tokens is $\binom{2304}{2}/20! \approx 1.1 \times 10^{-12}$---the loop-closure term literally never activates!
+
+The resolution is immediate once states are factored over object slots: even when two permutations $\pi_a \neq \pi_b$ are globally distinct, they agree on an \emph{individual object's location} $\pi_a(i) = \pi_b(i)$ (the point stabilizer coset in $S_n$; \citealp{fulton1991representation}) with probability $1/n$ ($5\%$ on $S_{20}$!). Let $w_{t,k,i} = W_{t,k}[:, i] \in \C^n$ denote the $i$-th transported slot ray (unit vector in $\C^n$). We define the three-term CE-gated \textbf{Slot-Factored Projective Loop Closure} loss (\texttt{slot\_factored\_mgh\_loss}):
+\begin{align}
+  \mathcal{L}_{\mathrm{slot\text{-}MGH}}
+  &= \frac{1}{K}\sum_{k=1}^K e^{-\alpha\,\sg(\LCE^{(k)})}\Bigl(
+     \mathcal{L}_{\mathrm{tgt}}^{(k)} + \beta_{\mathrm{stab}}\,\mathcal{L}_{\mathrm{stab}}^{(k)} + \beta_{\mathrm{mono}}\,\mathcal{L}_{\mathrm{mono}}^{(k)}
+  \Bigr), \nonumber\\
+  \mathcal{L}_{\mathrm{tgt}}^{(k)} &= \frac{1}{Nn}\sum_{m=1}^N \sum_{i=0}^{n-1} \ReLU\!\bigl(1 - |(W_{m,k})_{\pi_m(i),i}|^2\bigr), \nonumber\\
+  \mathcal{L}_{\mathrm{stab}}^{(k)} &= \operatorname{mean}_{\pi_a(i) = \pi_b(i)} \ReLU\!\bigl(1 - |w_{a,k,i}^\dagger w_{b,k,i}|^2\bigr), \qquad
+  \mathcal{L}_{\mathrm{mono}}^{(k)} = \frac{1}{N}\sum_{m=1}^N \mathcal{R}_{\mathrm{mono}}(W_{m,k}),
+  \label{eq:slot_mgh}
+\end{align}
+with $\alpha = 4.0$, $\beta_{\mathrm{stab}} = 0.5$, $\beta_{\mathrm{mono}} = 0.5$, and total objective $\mathcal{L} = \LCE + \frac{1}{K}\sum_k \LCE^{(k)} + \lambda_{\mathrm{MGH}}\,\mathcal{L}_{\mathrm{slot\text{-}MGH}}$ ($\lambda_{\mathrm{MGH}} = 8.0$).
+
+\begin{proposition}[Pigeonhole $O(1/n)$ Stabilizer Collisions and Exact Monomial Characterization]
+\label{prop:stabilizer_mgh}
+Let $W_{m,k} \in \Ugrp(n)$ ($m=1,\dots,N$) be the transported slot matrices over $N$ masked timesteps with ground-truth permutations $\pi_m \in S_n$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+  \item \textbf{Guaranteed $O(n N \log N)$ Stabilizer Collisions.} Independently sorting the $N$ timesteps by $\pi_m(i) \in \{0,\dots,n-1\}$ for each slot $i$ in $O(n N \log N)$ time yields at least $N - n$ adjacent same-slot stabilizer pairs $\pi_a(i) = \pi_b(i)$ per slot whenever $N > n$ (guaranteed deterministically by the pigeonhole principle, with $1/n$ pairwise collision rate on uniform states vs.\ $1/n!$ for global collisions).
+  \item \textbf{Exact Gauge Invariance and Zero-Set Characterization.} Every term in Eq.~\eqref{eq:slot_mgh} is strictly nonnegative and identically invariant under per-step $\Ugrp(1)\wr S_n$ gauge transformations $W_{m,k} \mapsto D_{L,m} W_{m,k} D_{R,m}$. Moreover, $\mathcal{L}_{\mathrm{tgt}}^{(k)} + \beta_{\mathrm{stab}}\mathcal{L}_{\mathrm{stab}}^{(k)} + \beta_{\mathrm{mono}}\mathcal{L}_{\mathrm{mono}}^{(k)} = 0$ if and only if $W_{m,k} = D_{m,k}\Pi_m \in \Ugrp(1)\wr S_n$ realizes the exact monomial representation of $\pi_m$ for every $m=1,\dots,N$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), sorting $N$ integers taking values in $\{0,\dots,n-1\}$ partitions them into at most $n$ contiguous runs; the number of adjacent equal pairs across runs is $N - (\text{number of distinct values}) \ge N - n$, so stabilizer pairs fire on every minibatch for arbitrarily large $n!$. For (b), under $W_{m,k} \mapsto D_L W_{m,k} D_R$ with $D_L = \diag(e^{i\theta_j})$ and $D_R = \diag(e^{i\phi_i})$, note that $\mathcal{L}_{\mathrm{tgt}}$ and $\mathcal{L}_{\mathrm{mono}}$ depend only on $|(W_{m,k})_{j,i}|^2$, while for a shared probe frame ($D_L = I_n$ or matching left phase across steps) $|(w_{a,k,i} e^{i\phi_a})^\dagger (w_{b,k,i} e^{i\phi_b})|^2 = |w_{a,k,i}^\dagger w_{b,k,i}|^2$ cancels arbitrary per-step slot phases. Nonnegativity follows from $\ReLU(\cdot) \ge 0$ and Theorem~\ref{thm:wreath_born}(c). If $W_{m,k} = D_{m,k}\Pi_m$, then $|(W_{m,k})_{\pi_m(i),i}|^2 = 1$, $\mathcal{R}_{\mathrm{mono}} = 0$, and whenever $\pi_a(i)=\pi_b(i)=j$, $w_{a,k,i} = e^{i\alpha_a} e_j$ and $w_{b,k,i} = e^{i\alpha_b} e_j$ give $|w_{a,k,i}^\dagger w_{b,k,i}|^2 = 1$. Conversely, $\mathcal{L}_{\mathrm{tgt}}^{(k)} = 0$ forces $|(W_{m,k})_{\pi_m(i),i}|^2 = 1$ for all $i,m$, which by unitarity of $W_{m,k}$ forces all off-target entries in column $i$ to vanish, hence $W_{m,k} = D_{m,k}\Pi_m \in \Ugrp(1)\wr S_n$.
+\end{proof}
+
+\noindent\textit{Practical takeaway.} Even when global state collisions occur once every $2.43 \times 10^{18}$ steps, slot-factored loop closure activates thousands of times per minibatch and locks every $20 \times 20$ holonomy head onto exact complex monomial permutations, enabling zero-error extrapolation across half a million steps per seed.
+
+% ----------------------------------------------------------------------------
+\subsection{Step 3: Exact Binary Sparsemax Semigroup Resets for Multi-Register Programs (\textbf{FactoredSRPHA})}
+\label{sec:factored_srpha}
+
+\paragraph{Why do realistic programs break pure unitary holonomy scans?}
+Real imperative bytecode streams over $n$ named registers $r_0,\dots,r_{n-1}$ execute not only invertible register shuffles (\texttt{SWAP}, \texttt{ROTATE\_WINDOW}) and non-mutating control-flow filler (\texttt{NOOP}), but also irreversible scope resets (\texttt{RESET\_SCOPE}, e.g.\ entering a fresh function stack frame) that wipe any arbitrary prior permutation $\pi_{t-1}$ back to the canonical identity binding $(0,1,\dots,n-1)$. No invertible matrix $U \in \Ugrp(n)$ can collapse two distinct permutations onto the same output!
+
+A tempting fix is adding a standard sigmoid reset gate $r_t = \sigma(z_t) \in (0, 1)$ in the affine recurrence $P_t = (1 - r_t) U_t P_{t-1} + r_t I_b$. Unfortunately, a sigmoid gate fails at both ends: it never reaches exact $0$ (so even $r_t = 10^{-3}$ decays unitary norms exponentially as $0.999^{4096} \approx 0.017$ across $4{,}096$ non-reset steps!) and never reaches exact $1$ (leaking stale register pointers across scope boundaries!).
+
+We cure both endpoints cleanly without clamping by replacing sigmoid with $2$-class Martins--Astudillo \texttt{sparsemax} \citep{martins2016from}. Each token $v \in \{0,\dots,V-1\}$ and head $k$ learns a scalar reset logit $z_{v,k} \in \R$ (initialized at $z_{v,k} = -0.95$, giving $r = 0.025$ with live gradient $dr/dz = 0.5$ and zero token-role oracle!):
+\begin{equation}
+  r_{v,k} = \sparsemax([0, z_{v,k}])_1, \qquad
+  P_{t,k} = (1 - r_{t,k})\, U_{t,k}\, P_{t-1,k} + r_{t,k}\, I_b, \qquad P_{0,k} = I_b.
+  \label{eq:factored_srpha}
+\end{equation}
+
+\begin{proposition}[Exact Binary Sparsemax Latching and Basis-Free Identity Restoration (\textbf{FactoredSRPHA})]
+\label{prop:srpha_reset}
+Consider the recurrence in Eq.~\eqref{eq:factored_srpha} coupled with any learned orthonormal slot probe frame $B_k \in \Ugrp(n)$ from Eq.~\eqref{eq:probe_frame} and Born logits in Eq.~\eqref{eq:slot_born_logits}.
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+  \item \textbf{Exact $\{0, 1\}$ Boundary Latching (Zero Clamping).} The $2$-class Euclidean simplex projection $r(z) = \sparsemax([0, z])_1$ satisfies
+  \begin{equation}
+    r(z) = \begin{cases}
+      0 & \text{if } z \le -1, \\
+      \frac{1 + z}{2} & \text{if } -1 < z < 1, \\
+      1 & \text{if } z \ge 1,
+    \end{cases}
+    \label{eq:sparsemax_2class}
+  \end{equation}
+  attaining exact IEEE~754 $0.0$ and $1.0$ while providing constant gradient $\frac{dr}{dz} = \frac{1}{2}$ throughout $(-1,1)$ using only sorting and $\ReLU$.
+  \item \textbf{Zero-Dissipation Unitary Preservation and Basis-Free Identity Reset.} Whenever non-reset tokens latch to $z_{v,k} \le -1$ ($r_{v,k} = 0$) and \texttt{RESET\_SCOPE} latches to $z_{\mathrm{rst},k} \ge +1$ ($r_{\mathrm{rst},k} = 1$), every state $P_{t,k}$ lies identically on $\Ugrp(n)$ for all $t \ge 1$, preserving cubic Halley--Polar chunk-carry retraction at every chunk boundary. Furthermore, at every \texttt{RESET\_SCOPE} token, $P_{t,k} = I_n$, so for \emph{any} learned orthonormal frame $B_k \in \Ugrp(n)$,
+  \[
+    W_{t,k} = B_k^\dagger I_n B_k = I_n \implies M_{t,k}(i \to j) = \delta_{i,j},
+  \]
+  restoring exact canonical register bindings without any basis oracle.
+  \item \textbf{$O(\log T)$ Associative Parallelism.} Writing $A_{t,k} = (1 - r_{t,k}) U_{t,k}$ and $C_{t,k} = r_{t,k} I_n$, the affine operator pair $(A_{t,k}, C_{t,k})$ composes associatively as $(A_2 A_1,\, A_2 C_1 + C_2)$, evaluating Eq.~\eqref{eq:factored_srpha} in $O(T)$ work and $O(\log T)$ parallel depth via \texttt{blelloch\_affine\_scan}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), let $a = \max(0, z)$ and $b = \min(0, z)$. In the Martins--Astudillo threshold rule, support size $k_z = 2$ holds iff $1 + 2b > a + b \iff b - a > -1 \iff |z| < 1$. When $z \le -1$, $k_z = 1$, threshold $\tau = a - 1 = -1$, and $r(z) = \ReLU(z + 1) = 0$. When $z \ge 1$, $k_z = 1$, $\tau = z - 1$, and $r(z) = \ReLU(z - (z-1)) = 1$. When $|z| < 1$, $k_z = 2$, $\tau = (z - 1)/2$, and $r(z) = \ReLU(z - (z-1)/2) = (1+z)/2$. For (b), if $P_{t-1,k} \in \Ugrp(n)$ and $r_{t,k} = 0$, then $P_{t,k} = U_{t,k} P_{t-1,k} \in \Ugrp(n)$; if $r_{t,k} = 1$, then $P_{t,k} = I_n \in \Ugrp(n)$, and $B_k^\dagger I_n B_k = I_n$ follows directly from unitarity of $B_k$. Part (c) follows directly from associativity of affine maps $P \mapsto A_2(A_1 P + C_1) + C_2 = (A_2 A_1) P + (A_2 C_1 + C_2)$.
+\end{proof}
+
+\noindent\textit{Practical takeaway.} By initializing $z_{v,k} = -0.95$, \textbf{FactoredSRPHA} starts with live gradients and zero knowledge of which bytecode token resets scope; pure cross-entropy pushes \texttt{RESET\_SCOPE} past $+1$ ($r \equiv 1.0$) and every \texttt{SWAP}/\texttt{ROTATE}/\texttt{NOOP} past $-1$ ($r \equiv 0.0$), giving both exact resets and drift-free $4{,}096$-step persistence in one scan.
+
+% ----------------------------------------------------------------------------
+\subsection{Step 4: Unifying Sparse \texorpdfstring{$m=8$}{m=8} and Coxeter \texorpdfstring{$S_5$}{S5} via CE-Gated Homotopy and the \texorpdfstring{$\Z_2$}{Z2} Parity-Twist Theorem}
+\label{sec:unification}
+
+\paragraph{Why did Paper~1 split between \textbf{CPQCH-MGH} and \textbf{Spinor-SO(5)}?}
+Paper~1 \citep{goulart2026gauge} uncovered a striking asymmetry:
+\begin{itemize}[leftmargin=*,nosep]
+  \item Under sparse stride-$m=8$ supervision on $S_5$, centerless real \textbf{Spinor-SO(5)} (linear readout) achieved $100.0\%$, while \textbf{CPQCH-MGH} (quadratic Born readout) stalled at $36.2 \pm 45.1\%$.
+  \item On $4$-generator Coxeter $S_5$ ($L=16$), \textbf{CPQCH-MGH} achieved $100.0\%$, while \textbf{Spinor-SO(5)} stalled at $42.6 \pm 11.9\%$.
+\end{itemize}
+Both failures have exact geometric diagnoses. First, Paper~1's \textbf{Spinor-SO(5)} lacked multi-scale spectral-diverse initialization, per-head auxiliary CE, learnable softmax head weights, and per-head CE-gated Frobenius loop closure with distinct-class repulsion; adding those four upgrades yields \textbf{UnifiedSpinorSO5SSM}, which jumps from $42.6\%$ to $100.0 \pm 0.0\%$ on Coxeter $S_5$ at $T=4{,}096$.
+
+Second, why did \textbf{CPQCH-MGH} stall under sparse $m=8$ supervision? Because across $8$ unsupervised multiplications at random initialization, the Hilbert--Schmidt overlap $z_{c,k} = \Tr(\widehat{R}_{c,k}^\dagger P_k)$ sits near $0$, where the quadratic Born readout $\frac{\tau}{b^2}|z_{c,k}|^2$ has a \emph{vanishing gradient saddle}! Conversely, a linear real overlap $\frac{\tau}{b}\operatorname{Re}(z_{c,k})$ has a large constant gradient at $z_{c,k}=0$ that breaks the saddle immediately, yet would re-introduce Paper~1's $\Ugrp(1)$ phase drift if retained at inference.
+
+We bridge both regimes with \textbf{UnifiedCPQCHSSM}, combining:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Multi-Scale Spectral-Diverse Initialization:} The lower $K/2$ heads initialize as traceless critical small-angle Hermitian generators in $\suLie(b)$ ($\beta_{\mathrm{low}} = 0.25$, eliminating initial $\Ugrp(1)$ phase walk across $m=8$ unsupervised steps), while the upper $K/2$ heads initialize as rank-$1$ $\pi$-reflection perturbations ($\beta_{\mathrm{high}} = 1.2$, aligned with Coxeter transpositions).
+  \item \textbf{Per-Head CE-Gated Linear-to-Born Homotopy Continuation \citep{allgower1990numerical}:} Tracking each head's exponential moving average cross-entropy $\mathrm{CE}_k^{\mathrm{ema}}$ (initialized at $\ln C = \ln 120 \approx 4.787$, momentum $0.95$), define the stop-gradient homotopy schedule $\gamma_k(t) = \exp(-\alpha_{\mathrm{hom}}\,\sg(\mathrm{CE}_k^{\mathrm{ema}}))$ ($\alpha_{\mathrm{hom}} = 1.5$) during training and $\gamma_k \equiv 1$ identically at inference (\texttt{eval()}):
+  \begin{equation}
+    \ell_{c,k}^{\mathrm{hom}}(P_k)
+    = \tau\left[(1 - \gamma_k)\,\frac{\operatorname{Re}\Tr(\widehat{R}_{c,k}^\dagger P_k)}{b}
+               + \gamma_k\,\frac{\bigl|\Tr(\widehat{R}_{c,k}^\dagger P_k)\bigr|^2}{b^2}\right].
+    \label{eq:homotopy}
+  \end{equation}
+\end{enumerate}
+
+\begin{theorem}[CE-Gated Homotopy Saddle Escape and Exact Inference $\PU(b)$ Gauge Invariance]
+\label{thm:homotopy}
+Let $z_{c,k} = \Tr(\widehat{R}_{c,k}^\dagger P_k)$ with $\|\widehat{R}_{c,k}\|_F = \|P_k\|_F = \sqrt{b}$ and $\ell_{c,k}^{\mathrm{hom}}(P_k)$ defined by Eq.~\eqref{eq:homotopy}.
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+  \item \textbf{Quadratic Born Saddle vs.\ Non-Vanishing Homotopy Gradient.} At $z_{c,k} = 0$, pure Born fidelity ($\gamma_k = 1$) satisfies $\|\nabla_{P_k}\ell_{c,k}\|_F = 0$ identically. For any $\gamma_k < 1$ (in particular at uniform initialization where $\gamma_k(0) = C^{-\alpha_{\mathrm{hom}}} = 120^{-1.5} \approx 7.60 \times 10^{-4}$), the Wirtinger gradient at $z_{c,k}=0$ satisfies
+  \begin{equation}
+    \bigl\|\nabla_{P_k}\ell_{c,k}^{\mathrm{hom}}\big|_{z_{c,k}=0}\bigr\|_F
+    = \frac{\tau(1 - \gamma_k)}{2b}\|\widehat{R}_{c,k}\|_F
+    = \frac{\tau(1 - \gamma_k)}{2\sqrt{b}} > 0,
+    \label{eq:homotopy_grad}
+  \end{equation}
+  breaking the high-entropy sparse-supervision saddle from step~$1$.
+  \item \textbf{Automatic Continuation and Exact Eval $\PU(b)$ / $\Z_2$ Invariance.} As head $k$ escapes the saddle and drives $\mathrm{CE}_k^{\mathrm{ema}} \to 0$, $\gamma_k(t) \to 1$ smoothly; at inference ($\gamma_k \equiv 1$), Eq.~\eqref{eq:homotopy} reduces identically to the pure Born channel, obeying $\ell_{c,k}(e^{i\phi_k} P_k) = \ell_{c,k}(P_k)$ for all $\phi_k \in \R$ and in particular $\ell_{c,k}(-P_k) = \ell_{c,k}(P_k)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Using Wirtinger differentiation with respect to $P_k^*$ on $z_{c,k} = \Tr(\widehat{R}_{c,k}^\dagger P_k)$, we have $\frac{\partial z_{c,k}}{\partial P_k^*} = 0$, $\frac{\partial \overline{z_{c,k}}}{\partial P_k^*} = \widehat{R}_{c,k}$, so $\frac{\partial \operatorname{Re}(z_{c,k})}{\partial P_k^*} = \frac{1}{2}\widehat{R}_{c,k}$ and $\frac{\partial |z_{c,k}|^2}{\partial P_k^*} = z_{c,k}\,\widehat{R}_{c,k}$. Thus
+\[
+  \nabla_{P_k} \ell_{c,k}^{\mathrm{hom}}
+  = \tau\left(\frac{1-\gamma_k}{2b} + \frac{\gamma_k\, z_{c,k}}{b^2}\right)\widehat{R}_{c,k}.
+\]
+Evaluating at $z_{c,k} = 0$ gives $0$ when $\gamma_k = 1$ and norm $\frac{\tau(1-\gamma_k)}{2b}\sqrt{b} = \frac{\tau(1-\gamma_k)}{2\sqrt{b}} > 0$ whenever $\gamma_k < 1$, proving (a). Part (b) follows because $\exp(-\alpha_{\mathrm{hom}}\,\mathrm{CE}_k^{\mathrm{ema}}) \to 1$ continuously as $\mathrm{CE}_k^{\mathrm{ema}} \to 0$, and at $\gamma_k \equiv 1$, $|e^{i\phi_k} z_{c,k}|^2 = |z_{c,k}|^2$ identically.
+\end{proof}
+
+\paragraph{An unexpected discovery: why does \textbf{UnifiedSpinorSO5SSM} score $100.0\%$ on stride-$8$ steps yet $50.0\%$ on all steps?}
+When we evaluate \textbf{UnifiedSpinorSO5SSM} trained on sparse stride-$m=8$ supervision at $T=4{,}096$, it scores $100.0 \pm 0.0\%$ on the supervised even-stride indices (\texttt{T4096\_m8}), yet drops to $66.7 \pm 23.6\%$ on \emph{all} timesteps (\texttt{T4096\_all})---with $2$ of $3$ seeds scoring literally $50.0\%$! Meanwhile, \textbf{UnifiedCPQCHSSM} scores $100.0 \pm 0.0\%$ across \emph{all} timesteps including unsupervised odd steps! This is not noise; it is an exact Lie-group symmetry of $\SO(5)$.
+
+\begin{theorem}[The $\Z_2$ Even-Stride Parity-Twist Obstruction in $\SO(5)$ vs.\ Exact $\PU(4)$ Cancellation]
+\label{thm:z2_parity_twist}
+Let $\rho = \rho_{\mathrm{std}} \oplus \sgn : S_5 \hookrightarrow \SO(5)$ be the canonical faithful real embedding of $S_5$ (with $\rho_{\mathrm{std}} : S_5 \hookrightarrow \Ogrp(4)$). Define the involutive matrix
+\begin{equation}
+  J = (-I_4) \oplus (+1) = \diag(-1, -1, -1, -1, +1) \in \SO(5),
+  \label{eq:parity_twist}
+\end{equation}
+and the twisted generator map $\tilde{\rho}(g) = J\,\rho(g) \in \SO(5)$ for every generator $g$ of $S_5$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+  \item \textbf{Exact Indistinguishability Under Any Even Stride.} Because $\det J = (-1)^4 (+1) = +1$, $J \in \SO(5)$ commutes with every $\rho(g)$ ($J\rho(g) = \rho(g)J$) and satisfies $J^2 = I_5$. Consequently, for any word $w = g_t \cdots g_1$ of length $t$, the twisted holonomy satisfies $\tilde{P}_t = J^t \rho(w) = \rho(w)$ on every even step $t \in 2\Z$ and $\tilde{P}_t = J\rho(w)$ on every odd step $t \in 2\Z + 1$. Under any even supervision stride $m \in 2\Z_{>0}$ (including $m=8$), $\tilde{\rho}$ and $\rho$ incur identical cross-entropy and loop-closure loss on every supervised step!
+  \item \textbf{Exact $50.0\%$ All-Step Ceiling on Twisted Real Readouts.} Under a real linear Frobenius readout $\ell_c(P) = \frac{\tau}{5}\Tr(\widehat{R}_c^\top P)$ calibrated on even steps ($\widehat{R}_c = \rho(c)$), the twisted state on any odd step $t$ yields inner product $\Tr(\rho(c)^\top J\rho(w)) = -\Tr(\rho_{\mathrm{std}}(c)^\top \rho_{\mathrm{std}}(w)) + \sgn(c)\sgn(w)$, which evaluates to $-4 + 1 = -3$ at the true class $c=w$ while attaining $+1 + 1 = +2$ on wrong classes---driving odd-step accuracy to $0.0\%$ and capping all-step accuracy at exactly $50.0\%$.
+  \item \textbf{Exact Algebraic Cancellation in $\PU(4)$.} On the $4$-dimensional unitary scan \textbf{UnifiedCPQCHSSM}, the analogous twist multiplies generators by $-I_4 = e^{i\pi} I_4 \in Z(\Ugrp(4))$. Because the inference Born readout factors strictly through $\PU(4) = \Ugrp(4)/\Ugrp(1)$ (Theorem~\ref{thm:homotopy}(b)), $|-I_4|^2 = 1$ annihilates the parity twist identically on every odd and even step, preserving $100.0\%$ accuracy across \texttt{T4096\_all}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $\rho(g) = \rho_{\mathrm{std}}(g) \oplus \sgn(g)$ is block-diagonal with blocks of sizes $4$ and $1$, and $J = (-I_4) \oplus (+1)$ acts as a scalar on each block, $J \rho(g) = \rho(g) J$ and $\det J = (-1)^4 \cdot 1 = +1$, so $J \in \SO(5)$ and $J^2 = I_5$. By induction, $\tilde{P}_t = \prod_{s=1}^t (J \rho(g_s)) = J^t \rho(w)$, which equals $\rho(w)$ whenever $2 \mid t$, proving (a). For (b), at an odd step $t$ with true state $w$, the calibrated prototype $\widehat{R}_w = \rho(w)$ gives $\Tr(\rho(w)^\top J \rho(w)) = \Tr(J) = -4 + 1 = -3$, whereas any $c \in S_5$ of the same parity as $w$ with $\chi_{\mathrm{std}}(c^{-1} w) = -1$ (any $5$-cycle offset $c = \sigma w$ has $\Tr(\rho_{\mathrm{std}}(\sigma)) = -1$, since a $5$-cycle has $0$ fixed points and $\chi_{\mathrm{std}}(g) = \operatorname{fix}(g) - 1$; \citealp{fulton1991representation}) yields $\Tr(\rho(c)^\top J\rho(w)) = -(-1) + 1 = +2 > -3$, so $\arg\max_c \ell_c(\tilde{P}_t) \neq w$ on every odd step (and $= w$ on every even step), yielding exact $50.0\%$ all-step accuracy. Part (c) follows immediately because $(-1)^t P_t = e^{i\pi t} P_t$ leaves $|\Tr(\widehat{R}_{c,k}^\dagger ((-1)^t P_{t,k}))|^2 = |\Tr(\widehat{R}_{c,k}^\dagger P_{t,k})|^2$ identical for all $t$.
+\end{proof}
+
+\noindent\textit{Practical takeaway.} Even though $\SO(5)$ has a trivial global center $Z(\SO(5)) = \{I_5\}$, its reducible decomposition $\rho_{\mathrm{std}} \oplus \sgn$ admits a hidden block-sign centralizer $J = (-I_4) \oplus (+1)$ that breaks real linear readouts on unsupervised odd steps. Projective unitary geometry (\textbf{UnifiedCPQCHSSM}) kills this $\Z_2$ symmetry algebraically while solving both sparse $m=8$ and Coxeter $S_5$ in one model!
+
+% ----------------------------------------------------------------------------
+\subsection{Component-to-Code Mapping}
+\label{sec:component_map}
+
+Table~\ref{tab:component_map} maps every Paper-2 component directly to its symbol in \texttt{lyapunov\_ssm/paper2.py}.
+
+\begin{table}[t]
+\centering
+\caption{Paper-2 conceptual step-to-code mapping in \texttt{lyapunov\_ssm/paper2.py} (AST-verified zero \texttt{.clamp()}/\texttt{.clip()} calls across all Python modules).}
+\label{tab:component_map}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Conceptual Component} & \textbf{Symbol (\texttt{lyapunov\_ssm/paper2.py})} & \textbf{Exact Invariant / Property} & \textbf{Complexity} \\
+\midrule
+Arbitrary-$n$ $S_n$ data & \texttt{sn\_generators}, \texttt{gen\_sn\_factored} & Zero $n!$ table, scales past $S_{20}$ & $O(BTn)$ \\
+Factored slot probes & \texttt{FactoredSlotHolonomySSM} & $\Ugrp(1)\wr S_n$ invariant, unistochastic $\mathcal{B}_n$ & $O(Kn^2)$ readout \\
+Slot-factored loop closure & \texttt{slot\_factored\_mgh\_loss} & $O(1/n)$ stabilizer collisions, purity $= 0$ & $O(nN\log N)$ \\
+Program bytecode & \texttt{program\_state\_opcodes}, \texttt{gen\_program\_state} & \texttt{SWAP}, \texttt{ROTATE}, $4\times$\texttt{NOOP}, \texttt{RESET} & $O(BTn)$ \\
+Binary Sparsemax reset & \texttt{FactoredSRPHA} & Exact $r \in \{0,1\}$, $B_k^\dagger I_n B_k = I_n$ & $O(\log T)$ depth \\
+Linear-to-Born homotopy & \texttt{UnifiedCPQCHSSM} & Non-zero init grad, eval $\gamma \equiv 1$ ($\PU(4)$) & $O(KCb^2)$ \\
+Upgraded centerless $\SO(5)$ & \texttt{UnifiedSpinorSO5SSM}, \texttt{so\_mgh\_loss\_per\_head} & $\det = +1$, $100\%$ Coxeter, exposes $\Z_2$ twist & $O(Tb^3)$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Experimental Protocol and Results}
+\label{sec:results}
+
+All experiments run locally on a single NVIDIA GeForce RTX~3060 ($12\text{ GB}$, PyTorch~2.12.1+cu132, Python~3.11.9) across $3$ random seeds ($\{0,1,2\}$) using AdamW \citep{loshchilov2019decoupled} with plateau-cosine learning-rate schedules. All neural baselines (\texttt{DeltaProduct} $n_h=4$, \citealp{siems2025deltaproduct}; \texttt{Gated DeltaNet}, \citealp{yang2025gated}; and RoPE \texttt{Causal Transformer}, \citealp{vaswani2017attention,su2024roformer}) share a $2$-layer Pre-Norm \citep{zhang2019root} + SwiGLU \citep{shazeer2020glu} sequence backbone with factored $n \times n$ output heads and width matched strictly $\ge$ our holonomy model's parameter count. Every reported number in Tables~\ref{tab:memory_scaling}--\ref{tab:audits} is programmatically reconciled against two committed JSON logs---untouched \texttt{results/\allowbreak paper2\_\allowbreak breakthrough\_\allowbreak results.json} and \texttt{results/\allowbreak paper2\_\allowbreak program\_\allowbreak and\_\allowbreak s20\_\allowbreak results.json}---by \texttt{scripts/\allowbreak verify\_\allowbreak paper2\_\allowbreak numbers.py}.
+
+% ----------------------------------------------------------------------------
+\subsection{Analytical Readout Memory Compression (\texorpdfstring{$S_5 \to S_{20}$}{S5 to S20})}
+\label{sec:res_memory}
+
+Table~\ref{tab:memory_scaling} and Figure~\ref{fig:factorial_scaling}(a) quantify the exact analytical parameter and FP32 memory reduction achieved by replacing Paper~1's monolithic $O(K n! (n-1)^2)$ Born bank ($2 K n! (n-1)^2$ real floats) with $n$ learned orthonormal slot probes ($2 K n^2$ readout floats, $K=4$).
+
+\begin{table}[t]
+\centering
+\caption{Exact analytical readout scaling from $S_5$ to $S_{20}$ ($K=4$ heads; source: \texttt{paper2\_breakthrough\_results.json}). Factored orthonormal slot probes cut readout parameters by $2.20 \times 10^{18}\times$ at $S_{20}$, turning $28.1$ trillion gigabytes into $3{,}200$ readout parameters ($70{,}405$ total).}
+\label{tab:memory_scaling}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Group} & \textbf{States ($n!$)} & \textbf{Mono. Readout} & \textbf{Mono. FP32 (GB)} & \textbf{Fact. Readout} & \textbf{Fact. Total} & \textbf{Compression} \\
+\midrule
+$S_5$ & 1.200e+02 & 1.536e+04 & 6.144e-05 & 200 & 1,405 & 7.680e+01 \\
+$S_8$ & 4.032e+04 & 1.581e+07 & 6.322e-02 & 512 & 5,125 & 3.087e+04 \\
+$S_{10}$ & 3.629e+06 & 2.351e+09 & 9.406e+00 & 800 & 9,605 & 2.939e+06 \\
+$S_{20}$ & 2.433e+18 & 7.026e+21 & 2.810e+13 & 3,200 & 70,405 & 2.196e+18 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Scaling Non-Abelian Extrapolation to \texorpdfstring{$S_{20}$}{S20} (\texorpdfstring{$T=4{,}096$}{T=4,096} and \texorpdfstring{$T=16{,}384$}{T=16,384} Stress Test)}
+\label{sec:res_b1}
+
+Table~\ref{tab:b1_factorial_sn} and Figure~\ref{fig:factorial_scaling}(b) evaluate \textbf{FactoredSlotHolonomySSM} across $S_5$ ($T_{\mathrm{train}}=16$, $280$ steps), $S_8$ ($T_{\mathrm{train}}=24$, $360$ steps), $S_{10}$ ($T_{\mathrm{train}}=32$, $400$ steps), and $S_{20}$ ($T_{\mathrm{train}}=48$, $500$ steps) over $n-1$ adjacent transpositions plus $2$ full $n$-cycles (Cartan--Dieudonn\'e rank $n-1$ in $V_{\mathrm{std}}$), compared against parameter-matched \texttt{DeltaProduct} ($n_h=4$) and \texttt{Gated DeltaNet}. To verify zero drift collapse over half a million transitions per seed, the bottom row reports our extended $S_{20}$ stress test evaluating $32$ disjoint trajectories at $T=16{,}384$ ($524{,}288$ step predictions/seed; $1{,}572{,}864$ step predictions and $31{,}457{,}280$ individual slot predictions across $3$ seeds).
+
+\begin{table}[t]
+\centering
+\caption{Zero-shot length extrapolation across $S_5, S_8, S_{10}, S_{20}$ at $T=4{,}096$ (source: \texttt{paper2\_\allowbreak breakthrough\_\allowbreak results.json}) and extended $S_{20}$ ultra-long stress test at $T=16{,}384$ across $32$ trajectories/seed (source: \texttt{paper2\_\allowbreak program\_\allowbreak and\_\allowbreak s20\_\allowbreak results.json}; mean $\pm$ std across $3$ seeds).}
+\label{tab:b1_factorial_sn}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Group} & \textbf{Model} & \textbf{Params} & \textbf{ID Exact (\%)} & \textbf{Long Slot (\%)} & \textbf{Long Exact (\%)} & \textbf{Bijection (\%)} & \textbf{Max Drift} \\
+\midrule
+$S_5$ & \textbf{FactoredSlotHolonomy} & 1.4K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $100.0 \pm 0.0$ & 2.61e-05 \\
+$S_8$ & \textbf{FactoredSlotHolonomy} & 5.1K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $100.0 \pm 0.0$ & 2.46e-05 \\
+$S_{10}$ & \textbf{FactoredSlotHolonomy} & 9.6K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $100.0 \pm 0.0$ & 2.32e-05 \\
+$S_{10}$ & DeltaProduct ($n_h=4$) & 37.9K & $6.6 \pm 0.4$ & $10.0 \pm 0.1$ & $0.05 \pm 0.00$ & $0.21 \pm 0.11$ & --- \\
+$S_{10}$ & Gated DeltaNet & 28.7K & $4.5 \pm 0.2$ & $10.0 \pm 0.2$ & $0.04 \pm 0.00$ & $0.20 \pm 0.09$ & --- \\
+$S_{20}$ & \textbf{FactoredSlotHolonomy} & 70.4K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $100.0 \pm 0.0$ & 3.21e-05 \\
+$S_{20}$ & DeltaProduct ($n_h=4$) & 70.7K & $2.1 \pm 0.3$ & $5.9 \pm 0.0$ & $0.02 \pm 0.00$ & $1.4 \pm 1.1$ & --- \\
+$S_{20}$ & Gated DeltaNet & 76.8K & $2.2 \pm 0.1$ & $5.8 \pm 0.2$ & $0.02 \pm 0.00$ & $2.8 \pm 2.1$ & --- \\
+\midrule
+$S_{20}$ ($T{=}16\text{K}, 32\times$) & \textbf{FactoredSlotHolonomy} & 70.4K & --- & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $100.0 \pm 0.0$ & 3.46e-05 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig1_factorial_scaling_s20.pdf}
+  \caption{(a) Analytical parameter compression from $S_5$ ($120$ states) to $S_{20}$ ($2.43 \times 10^{18}$ states): factored orthonormal slot probes compress the readout by $2.20 \times 10^{18}\times$. (b) Exact full-permutation zero-shot extrapolation across $S_5 \dots S_{20}$ at $T=4{,}096$ and the ultra-long $S_{20}$ stress test ($32$ trajectories $\times$ $T=16{,}384$, $1.57\text{M}$ step predictions across $3$ seeds).}
+  \label{fig:factorial_scaling}
+\end{figure}
+
+Every single seed of \textbf{FactoredSlotHolonomySSM} attains $100.0 \pm 0.0\%$ per-slot accuracy, $100.0 \pm 0.0\%$ exact full-permutation match, and $100.0 \pm 0.0\%$ bijection validity across $S_5, S_8, S_{10}$, and $S_{20}$ at $T=4{,}096$, with max FP32 unitarity drift pinned at $2.32\text{--}3.21 \times 10^{-5}$. On the ultra-long $S_{20}$ stress test ($32$ trajectories $\times$ $T=16{,}384$), \textbf{FactoredSlotHolonomySSM} sustains $100.0 \pm 0.0\%$ exact full-permutation accuracy, $100.0 \pm 0.0\%$ final-step accuracy, and $100.0 \pm 0.0\%$ bijection validity across all $1{,}572{,}864$ step predictions ($31{,}457{,}280$ individual slot predictions across $3$ seeds), with worst-case FP32 unitarity drift bounded at $3.46 \times 10^{-5}$ (mean $3.20 \times 10^{-5}$). In contrast, parameter-matched \texttt{DeltaProduct} ($n_h=4$, $70.7\text{K}$ params) and \texttt{Gated DeltaNet} ($76.8\text{K}$ params) reach only $2.1\text{--}2.2\%$ exact match even in-distribution at $T=48$ on $S_{20}$ and collapse to chance ($5.8\text{--}5.9\%$ per-slot $\approx 1/20$, $0.02\%$ exact match) at $T=4{,}096$.
+
+\noindent\textit{What this means in practice.} Factoring unitary holonomy through orthonormal object-slot probes completely removes the $n!$ barrier, scaling exact non-Abelian state tracking by $15$ orders of magnitude in state-space cardinality beyond Paper~1 ($720 \to 2.43 \times 10^{18}$ states).
+
+% ----------------------------------------------------------------------------
+\subsection{Multi-Variable Register and Pointer Program-State Execution (\texorpdfstring{$n=12, 20$}{n=12, 20})}
+\label{sec:res_program}
+
+To move decisively beyond formal group word streams, we evaluate on realistic imperative register-machine bytecode programs with $n \in \{12, 20\}$ named registers ($12! = 4.79 \times 10^8$ and $20! = 2.43 \times 10^{18}$ register configurations; vocabulary $V = n + 10$). Each instruction stream mixes: (i) $n-1$ adjacent register swaps \texttt{SWAP(r\_j, r\_\{j+1\})} plus $2$ cross-bank non-adjacent swaps; (ii) $4$ \texttt{ROTATE\_WINDOW} operations (full left/right shifts plus lower/upper half-bank register-window rotations); (iii) $4$ distinct control-flow filler opcodes (\texttt{NOP\_ALU}, \texttt{NOP\_BRANCH\_NT}, \texttt{NOP\_PREFETCH}, \texttt{NOP\_BARRIER}, $30\%$ of instructions); and (iv) an irreversible \texttt{RESET\_SCOPE} prologue opcode ($p_{\mathrm{reset}} = 0.04$ during $T_{\mathrm{train}} = 48$). No model receives any token-role oracle.
+
+Each model is evaluated zero-shot at $85\times$ training length ($T_{\mathrm{eval}} = 4{,}096$) across two complementary regimes: \texttt{T4096\_scoped} ($p_{\mathrm{reset}} = 0.005$, multi-function programs averaging $\sim 200$ steps per scope) and \texttt{T4096\_persistent} ($p_{\mathrm{reset}} = 0.0$, unbroken $4{,}096$-step execution with zero resets). Table~\ref{tab:program_state} and Figure~\ref{fig:program_state} compare \textbf{FactoredSRPHA}, a reset-free unitary ablation (\textbf{FactoredSlotHolonomySSM}), and matched-parameter \texttt{DeltaProduct} ($n_h=4$), \texttt{Gated DeltaNet}, and \texttt{Causal Transformer}.
+
+\begin{table}[t]
+\centering
+\caption{Multi-variable pointer and register program-state execution ($n \in \{12, 20\}$, $T_{\mathrm{train}}=48 \to T_{\mathrm{eval}}=4{,}096$, mean $\pm$ std across $3$ seeds; source: \texttt{paper2\_\allowbreak program\_\allowbreak and\_\allowbreak s20\_\allowbreak results.json}). All neural baselines have $\ge$ parameters than \textbf{FactoredSRPHA} and equal step budgets ($600$ steps for $n=12$, $700$ for $n=20$).}
+\label{tab:program_state}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Regs} & \textbf{Model} & \textbf{Params} & \textbf{ID Exact} & \textbf{Scoped Slot} & \textbf{Scoped Exact} & \textbf{Scoped Final} & \textbf{Persist.\ Exact} & \textbf{Max Drift} \\
+\midrule
+$n=12$ & \textbf{FactoredSRPHA (Ours)} & 26.6K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & 2.25e-05 \\
+$n=12$ & FactoredSlot (no reset) & 26.5K & $43.4 \pm 0.2$ & $12.8 \pm 0.2$ & $4.2 \pm 0.1$ & $0.0 \pm 0.0$ & $4.8 \pm 0.2$ & 2.27e-05 \\
+$n=12$ & DeltaProduct ($n_h=4$) & 39.7K & $21.8 \pm 0.5$ & $14.9 \pm 0.1$ & $1.9 \pm 0.0$ & $0.0 \pm 0.0$ & $0.06 \pm 0.00$ & --- \\
+$n=12$ & Gated DeltaNet & 30.5K & $18.8 \pm 0.2$ & $14.6 \pm 0.2$ & $1.7 \pm 0.0$ & $0.0 \pm 0.0$ & $0.05 \pm 0.00$ & --- \\
+$n=12$ & Causal Transformer & 54.4K & $21.7 \pm 0.2$ & $11.5 \pm 0.2$ & $0.70 \pm 0.04$ & $0.0 \pm 0.0$ & $0.05 \pm 0.00$ & --- \\
+\midrule
+$n=20$ & \textbf{FactoredSRPHA (Ours)} & 99.3K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & 3.08e-05 \\
+$n=20$ & FactoredSlot (no reset) & 99.2K & $43.5 \pm 0.0$ & $9.0 \pm 0.2$ & $2.9 \pm 0.1$ & $0.0 \pm 0.0$ & $3.0 \pm 0.1$ & 3.57e-05 \\
+$n=20$ & DeltaProduct ($n_h=4$) & 129.1K & $17.4 \pm 0.4$ & $16.5 \pm 0.1$ & $1.9 \pm 0.0$ & $4.2 \pm 5.9$ & $0.05 \pm 0.00$ & --- \\
+$n=20$ & Gated DeltaNet & 101.0K & $13.1 \pm 0.5$ & $16.2 \pm 0.0$ & $1.5 \pm 0.0$ & $0.0 \pm 0.0$ & $0.03 \pm 0.00$ & --- \\
+$n=20$ & Causal Transformer & 110.2K & $12.7 \pm 0.4$ & $9.4 \pm 0.1$ & $0.70 \pm 0.07$ & $0.0 \pm 0.0$ & $0.03 \pm 0.00$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig3_program_state_execution.pdf}
+  \caption{Multi-variable pointer and register program-state execution ($n=12$ and $n=20$, $T_{\mathrm{train}}=48 \to T_{\mathrm{eval}}=4{,}096$, $3$ seeds): exact full-register-file accuracy (top) and per-register pointer accuracy (bottom) across scoped programs with \texttt{RESET\_SCOPE} and unbroken persistent programs.}
+  \label{fig:program_state}
+\end{figure}
+
+The separation in Table~\ref{tab:program_state} and Figure~\ref{fig:program_state} is stark across every metric. On both $n=12$ ($26.6\text{K}$ params) and $n=20$ ($99.3\text{K}$ params), \textbf{FactoredSRPHA} discovers exact binary $\{0.0, 1.0\}$ Sparsemax reset gates on $12/12$ heads across all $3$ seeds with zero token-role oracle ($\min r_{\mathrm{rst}} = 1.0$, $\max_{v \neq \mathrm{rst}} r_v = 0.0$), achieving $100.0 \pm 0.0\%$ exact full-register-file match, $100.0 \pm 0.0\%$ final-state exact match, $100.0 \pm 0.0\%$ random pointer-tracking query accuracy, and $100.0 \pm 0.0\%$ bijection validity on both \texttt{T4096\_scoped} and \texttt{T4096\_persistent} (max FP32 drift $2.25 \times 10^{-5}$ on $n=12$, $3.08 \times 10^{-5}$ on $n=20$). Removing the Sparsemax reset gate (\texttt{FactoredSlot (no reset)}) collapses accuracy to $43.4\text{--}43.5\%$ in-distribution and $2.9\text{--}4.2\%$ at $T=4{,}096$ ($0.0\%$ final-state accuracy), confirming Proposition~\ref{prop:srpha_reset} directly: an invertible unitary model cannot absorb irreversible \texttt{RESET\_SCOPE} events during training without corrupting its learned operators. Meanwhile, parameter-matched \texttt{DeltaProduct} ($n_h=4$), \texttt{Gated DeltaNet}, and \texttt{Causal Transformer} (with $1.02\times\text{--}2.05\times$ more parameters) score only $12.7\text{--}21.8\%$ in-distribution and collapse to $\le 1.9\%$ on \texttt{T4096\_scoped} and $\le 0.06\%$ on \texttt{T4096\_persistent}.
+
+\noindent\textit{What this means in practice.} Exact binary Sparsemax semigroup resets turn factored projective holonomy into a zero-oracle, drift-free execution engine for realistic multi-variable imperative bytecode streams over $2.43 \times 10^{18}$ register states.
+
+% ----------------------------------------------------------------------------
+\subsection{Unifying Sparse \texorpdfstring{$m=8$}{m=8} Supervision and Coxeter \texorpdfstring{$S_5$}{S5} (\texorpdfstring{$L=16$}{L=16}) + \texorpdfstring{$\Z_2$}{Z2} Parity-Twist Diagnostic}
+\label{sec:res_b2}
+
+Table~\ref{tab:b2_unification} and Figure~\ref{fig:unified_homotopy} test Breakthrough~2 directly across both historically antagonistic regimes from Paper~1 \citep{goulart2026gauge} using ONE identical model and hyperparameter configuration (\textbf{UnifiedCPQCHSSM}: $K=8$, $b=4$, $\beta_{\mathrm{low}}=0.25$, $\beta_{\mathrm{high}}=1.2$, $\alpha_{\mathrm{hom}}=1.5$, $\lambda_{\mathrm{MGH}}=12.0$):
+(i) sparse stride-$m=8$ supervision on $S_5$ ($1{,}100$ steps, evaluated at \texttt{T64\_m8}, \texttt{T4096\_m8}, and \texttt{T4096\_all} including unsupervised odd steps); and
+(ii) $4$-generator Coxeter $S_5$ ($L=16$, $850$ steps, evaluated at \texttt{T64}, \texttt{T512}, \texttt{T4096}, and exact braid relators $(s_i s_{i+1})^3 = e$).
+
+\begin{table}[t]
+\centering
+\caption{Breakthrough-2 unification across sparse stride-$m=8$ supervision and Coxeter $S_5$ ($L=16$) across $3$ seeds (source: \texttt{paper2\_\allowbreak breakthrough\_\allowbreak results.json} and Paper-1 reference \citealp{goulart2026gauge}). A single \textbf{UnifiedCPQCHSSM} hits $100.0\%$ everywhere, including unsupervised odd steps (\texttt{T4096\_all}) where \textbf{UnifiedSpinorSO5SSM} exposes the $\Z_2$ parity-twist obstruction.}
+\label{tab:b2_unification}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Regime} & \textbf{Model} & \textbf{Params} & \textbf{T64 (\%)} & \textbf{T4096\_m8 / T4096 (\%)} & \textbf{T4096\_all / Braid (\%)} & \textbf{Max Drift} \\
+\midrule
+Sparse $m=8$ & Paper-1 CPQCH-MGH \citep{goulart2026gauge} & --- & $36.2 \pm 45.1$ & --- & --- & --- \\
+Sparse $m=8$ & Paper-1 Spinor-SO(5) \citep{goulart2026gauge} & --- & $100.0 \pm 0.0$ & --- & --- & --- \\
+Sparse $m=8$ & UnifiedCPQCH (no homotopy abl.) & 32.3K & $1.7 \pm 1.1$ & $0.8 \pm 0.1$ & $0.8 \pm 0.0$ & 3.08e-05 \\
+Sparse $m=8$ & UnifiedSpinorSO5 (Ours) & 25.2K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $66.7 \pm 23.6$ & 2.38e-05 \\
+Sparse $m=8$ & \textbf{UnifiedCPQCH (Homotopy, Ours)} & 32.3K & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & 2.81e-05 \\
+\midrule
+Coxeter $L=16$ & Paper-1 Spinor-SO(5) \citep{goulart2026gauge} & --- & $42.6 \pm 11.9$ & --- & --- & --- \\
+Coxeter $L=16$ & Paper-1 CPQCH-MGH \citep{goulart2026gauge} & --- & $100.0 \pm 0.0$ & --- & --- & --- \\
+Coxeter $L=16$ & \textbf{UnifiedSpinorSO5 (Ours)} & 24.8K & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & $100.0 \pm 0.0$ & 3.26e-05 \\
+Coxeter $L=16$ & \textbf{UnifiedCPQCH (Homotopy, Ours)} & 31.8K & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & $\mathbf{100.0 \pm 0.0}$ & 3.42e-05 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig2_unified_homotopy_ablation.pdf}
+  \caption{Breakthrough-2 unification across $3$ seeds: (a) sparse stride-$m=8$ supervision on $S_5$, isolating both the quadratic Born saddle (\texttt{no homotopy}: $0.8\%$) and the $\Z_2$ parity-twist obstruction in $\SO(5)$ ($66.7 \pm 23.6\%$ on \texttt{T4096\_all}, vs.\ $100.0\%$ for \textbf{UnifiedCPQCHSSM}); (b) high-diameter Coxeter $S_5$ ($L=16$), confirming both unified models achieve $100.0\%$ through $T=4{,}096$ and exact braid relators.}
+  \label{fig:unified_homotopy}
+\end{figure}
+
+Three crisp findings emerge:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Complete Unification in \textbf{UnifiedCPQCHSSM}:} One identical architecture achieves $100.0 \pm 0.0\%$ across \emph{every} evaluation split in \emph{both} regimes: \texttt{T64\_m8}, \texttt{T4096\_m8}, and unsupervised odd-step \texttt{T4096\_all} under sparse $m=8$ supervision (max drift $2.81 \times 10^{-5}$, training $\gamma_{\max} \in [0.982, 0.991]$ annealing automatically toward exact $1.0$ at eval), as well as \texttt{T64}, \texttt{T512}, \texttt{T4096}, and braid relators on Coxeter $S_5$ ($L=16$, max drift $3.42 \times 10^{-5}$, training $\gamma_{\max} \in [0.998, 0.999]$).
+  \item \textbf{Direct Ablation of the Born Saddle:} Disabling homotopy continuation (\texttt{use\_\allowbreak homotopy=\allowbreak False}) on the exact same architecture and initialization drops sparse-$m=8$ accuracy from $100.0 \pm 0.0\%$ to $1.7 \pm 1.1\%$ (\texttt{T64\_m8}) and $0.8 \pm 0.0\%$ (\texttt{T4096\_all}), cleanly verifying Theorem~\ref{thm:homotopy}.
+  \item \textbf{Empirical Confirmation of Theorem~\ref{thm:z2_parity_twist}:} The upgraded centerless real $\SO(5)$ scan (\textbf{UnifiedSpinorSO5SSM}) cures Paper~1's Coxeter failure completely ($42.6\% \to 100.0 \pm 0.0\%$ through $T=4{,}096$ and braid relators) and hits $100.0 \pm 0.0\%$ on \texttt{T4096\_m8}, yet splits cleanly on \texttt{T4096\_all} ($100.0\%, 50.0\%, 50.0\%$ across seeds $0,1,2$; mean $66.7 \pm 23.6\%$)---matching the exact $50.0\%$ prediction of the $J = (-I_4) \oplus (+1) \in \SO(5)$ parity-twist theorem.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsection{Controlled \texorpdfstring{$S_{20}$}{S20} Drift Scaling (\texorpdfstring{$T=64 \dots 16{,}384$}{T=64..16,384}) and Homotopy Dynamics}
+\label{sec:res_drift_homotopy}
+
+Table~\ref{tab:s20_drift_sweep} and Figure~\ref{fig:drift_homotopy} pair two controlled mechanistic diagnostics: (a) toggling Halley--Polar retraction on vs.\ off on the exact same $3$ trained $S_{20}$ \textbf{FactoredSlotHolonomySSM} seeds across $T \in \{64, 256, 1{,}024, 4{,}096, 8{,}192, 16{,}384\}$; and (b) logging the live CE-gated homotopy trajectory $\gamma_k(t)$ and joint cross-entropy $\LCE(t)$ every $25$ steps on sparse $m=8$ across $3$ seeds.
+
+\begin{table}[t]
+\centering
+\caption{Controlled FP32 unitarity drift sweep on the exact same $3$ trained $S_{20}$ \textbf{FactoredSlotHolonomySSM} seeds ($T=64 \to 16{,}384$, $4$ trajectories/horizon; source: \texttt{paper2\_\allowbreak program\_\allowbreak and\_\allowbreak s20\_\allowbreak results.json}). Cubic Halley--Polar chunk-carry retraction ($C=128$) pins drift uniformly below $3.5 \times 10^{-5}$ while unretracted products drift linearly as $O(T\varepsilon_{\mathrm{fp32}})$.}
+\label{tab:s20_drift_sweep}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{rrrrrr}
+\toprule
+\textbf{Horizon $T$} & \textbf{Retracted Mean Drift} & \textbf{Retracted Max Drift} & \textbf{Unretracted Mean Drift} & \textbf{Unretracted Max Drift} & \textbf{Retracted Exact Acc (\%)} \\
+\midrule
+64 & 1.66e-05 & 1.77e-05 & 1.92e-05 & 1.92e-05 & $100.0 \pm 0.0$ \\
+256 & 2.66e-05 & 2.83e-05 & 4.42e-05 & 4.82e-05 & $100.0 \pm 0.0$ \\
+1,024 & 2.87e-05 & 3.09e-05 & 1.24e-04 & 1.49e-04 & $100.0 \pm 0.0$ \\
+4,096 & 2.92e-05 & 3.05e-05 & 4.26e-04 & 5.39e-04 & $100.0 \pm 0.0$ \\
+8,192 & 2.95e-05 & 3.10e-05 & 8.24e-04 & 1.08e-03 & $100.0 \pm 0.0$ \\
+16,384 & 2.95e-05 & 3.12e-05 & 1.65e-03 & 2.11e-03 & $100.0 \pm 0.0$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig4_drift_and_homotopy_trajectory.pdf}
+  \caption{(a) Controlled $S_{20}$ FP32 unitarity drift across $T=64 \to 16{,}384$ on identical trained weights ($3$ seeds): cubic Halley--Polar chunk-carry retraction ($C=128$) stays flat below $3.5 \times 10^{-5}$ while unretracted Pad\'e $[3/3]$ drifts linearly. (b) Live CE-gated homotopy trajectory $\max_k \gamma_k(t) \to 1.0$ and joint cross-entropy collapse on $S_5$ sparse $m=8$ ($3$ seeds, mean $\pm$ std), contrasted against the no-homotopy ablation trapped in the quadratic Born saddle.}
+  \label{fig:drift_homotopy}
+\end{figure}
+
+Table~\ref{tab:s20_drift_sweep} and Figure~\ref{fig:drift_homotopy}(a) show textbook cubic retraction behavior on $20 \times 20$ complex holonomy matrices: with Halley--Polar chunk-carry retraction ($C=128$), mean FP32 unitarity drift saturates completely after two chunks ($2.66 \times 10^{-5}$ at $T=256$ to $2.95 \times 10^{-5}$ at $T=16{,}384$, max $3.12 \times 10^{-5}$), whereas turning retraction off on the exact same trained weights causes linear $O(T\varepsilon_{\mathrm{fp32}})$ drift growth to $1.65 \times 10^{-3}$ mean ($2.11 \times 10^{-3}$ max) at $T=16{,}384$---a $\mathbf{55.8\times}$ mean ($\mathbf{67.6\times}$ max) drift suppression with zero clamping. Simultaneously, Figure~\ref{fig:drift_homotopy}(b) visualizes the live $3$-seed homotopy trajectory on sparse $m=8$: \textbf{UnifiedCPQCHSSM} uses the linear phase ($\gamma_k(0) < 10^{-3}$) to escape the high-entropy plateau and drive joint cross-entropy from $\ln 120 \approx 4.79$ down to $< 0.015$, automatically annealing $\max_k \gamma_k(t) \to 0.986$ during training before snapping to exact $\gamma_k \equiv 1.0$ at eval, while the no-homotopy ablation remains locked near $\LCE \approx 4.5$ in the quadratic Born saddle.
+
+% ----------------------------------------------------------------------------
+\subsection{Automated Mathematical Audits}
+\label{sec:res_audits}
+
+Table~\ref{tab:audits} collects all device-independent numerical audits verifying Theorems~\ref{thm:wreath_born}--\ref{thm:z2_parity_twist} and Proposition~\ref{prop:srpha_reset} directly on FP32 tensors.
+
+\begin{table}[t]
+\centering
+\caption{Automated mathematical guarantee audits (sources: \texttt{paper2\_\allowbreak breakthrough\_\allowbreak results.json} and \texttt{paper2\_\allowbreak program\_\allowbreak and\_\allowbreak s20\_\allowbreak results.json}; every check passes to FP32 machine tolerance with zero clamping).}
+\label{tab:audits}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llr}
+\toprule
+\textbf{Theorem / Property Audited} & \textbf{Model / Scope} & \textbf{Measured Residual} \\
+\midrule
+$\Ugrp(1)\wr S_n$ gauge invariance (Thm.~\ref{thm:wreath_born}(b)) & \texttt{FactoredSlotHolonomySSM} ($S_{20}$) & 1.43e-05 \\
+Unistochastic row/col sum error (Thm.~\ref{thm:wreath_born}(c)) & \texttt{FactoredSlotHolonomySSM} ($S_{20}$) & 1.19e-06 \\
+Explicit adjoint $\Tr(Q_j^\dagger P Q_i P^\dagger)$ match (Thm.~\ref{thm:wreath_born}(a)) & \texttt{FactoredSlotHolonomySSM} ($S_{10}$) & 3.58e-07 \\
+Eval $\PU(4)$ gauge invariance \& $\Z_2$ $-I_4$ diff (Thm.~\ref{thm:homotopy}(b), \ref{thm:z2_parity_twist}(c)) & \texttt{UnifiedCPQCHSSM} ($\gamma_{\min} = 1.0$) & 5.96e-07 / 0.0 \\
+Special orthogonality $|\det Q - 1|$ & \texttt{UnifiedSpinorSO5SSM} ($S_5$) & 5.96e-07 \\
+\textbf{FactoredSRPHA} $\Ugrp(1)\wr S_n$ gauge invariance ($n=20$) & \texttt{FactoredSRPHA} (non-reset segment) & 6.68e-06 \\
+\textbf{FactoredSRPHA} basis-free identity reset err (Prop.~\ref{prop:srpha_reset}(b)) & \texttt{FactoredSRPHA} ($n=20$, random $B_k$) & 3.58e-07 \\
+\textbf{FactoredSRPHA} chunked vs.\ full scan equivalence ($n=20$) & \texttt{FactoredSRPHA} (mixed resets) & 1.91e-06 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Circuit limits of sequence models and delta-rule linear RNNs.}
+Formal-language benchmarks \citep{deletang2023neural} and circuit complexity theorems establish that constant-depth log-precision Transformers \citep{vaswani2017attention,merrill2023parallelism,liu2023transformers} and selective diagonal SSMs \citep{gu2022efficiently,gu2024mamba,dao2024transformers,merrill2024illusion,sarrof2024expressive} lie inside $\TCz$, unable to track $\NCone$-complete non-solvable groups \citep{krohn1965algebraic,barrington1989bounded}. Allowing negative eigenvalues \citep{grazzi2025unlocking}, parallel rank-$1$ delta updates (\texttt{DeltaNet}, \citealp{yang2024parallelizing}; \texttt{Gated DeltaNet}, \citealp{yang2025gated}), and multi-Householder compositions (\texttt{DeltaProduct}, \citealp{siems2025deltaproduct}; leveraging the Cartan--Dieudonn\'e theorem, \citealp{artin1957geometric}) raise finite-horizon expressivity, yet still suffer dissipative decay and reflection-rank limits on $S_{10}$, $S_{20}$, and $4{,}096$-step register programs.
+
+\paragraph{Projective holonomy scans, object slots, unistochastic geometry, and continuation.}
+Building on unitary RNNs \citep{arjovsky2016unitary,lezcano2019cheap}, Blelloch parallel prefix scans \citep{blelloch1990prefix}, and cubic Halley--Polar retraction \citep{higham2008functions,nakatsukasa2010optimizing}, Paper~1 \citep{goulart2026gauge} introduced gauge-free $\PU(b)$ Born-Fidelity holonomy scans (\textbf{CPQCH-MGH}) and centerless \textbf{Spinor-SO(5)} for groups up to $S_6$ and analyzed Coxeter Poincar\'e ball ceilings \citep{humphreys1990reflection} and Schur double covers \citep{hoffman1992projective}. Here we break Paper~1's $O(n!)$ readout bottleneck by importing object-centric slot factorization \citep{locatello2020object} into unitary representation theory \citep{fulton1991representation,sagan2001symmetric}, connecting factored Born readouts directly to unistochastic matrices in the Birkhoff polytope \citep{horn1954doubly,bengtsson2005birkhoff}. Our exact binary semigroup reset gate leverages Martins--Astudillo \texttt{sparsemax} Euclidean simplex projection \citep{martins2016from}, and our sparse-supervision saddle escape applies classical numerical continuation \citep{allgower1990numerical} to projective Born fidelity.
+
+% ============================================================================
+\section{Limitations, Scope, and Future Directions}
+\label{sec:limitations}
+
+To keep our claims strictly bounded by theory and measurement, we highlight four scope boundaries:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Matrix-Multiply Scaling in $n$.} Replacing $O(n!)$ readout memory with $O(Kn^2)$ orthonormal slot probes makes $S_{20}$ ($2.43 \times 10^{18}$ states) effortless on a consumer GPU ($70.4\text{K}$ params), while per-token transition multiplies scale as $O(K n^3)$. Scaling from $n=20$ registers to $n \ge 256$ memory slots will benefit from block-sparse or Butterfly-factored unitary transitions.
+  \item \textbf{Bijective Register Operations and Value-Overwrite Semantics.} \textbf{FactoredSRPHA} tracks exact bijective pointer permutations (\texttt{SWAP}, \texttt{ROTATE\_WINDOW}, \texttt{NOOP}) plus global scope resets (\texttt{RESET\_SCOPE}). General non-bijective register assignments (e.g.\ copying one register over another, $r_i \leftarrow r_j$, creating duplicate pointers) leave the symmetric group and require combining factored holonomy with associative key-value memory layers (as in Paper~1's \textbf{Adjoint SR-PHA}; \citealp{goulart2026gauge}).
+  \item \textbf{Exact $O(1)$ Continuous-to-Discrete Compilation at $S_{20}$.} While Paper~1 compiled $S_5$ ($120$ states) and $S_6$ ($720$ states) into \texttt{0-ULP} \texttt{int64} Cayley tables, enumerating $20!$ group elements is impossible; instead, factored monomial crystallization (extracting each generator's $n$-element permutation directly from $M_{v,k}(i \to j) = |(B_k^\dagger U_{v,k} B_k)_{j,i}|^2$) offers an $O(V n)$ path to exact \texttt{0-ULP} factored execution for future work.
+  \item \textbf{Open-Domain Language-Model Integration.} All benchmarks here evaluate standalone discrete token and bytecode streams; integrating factored slot holonomy and \texttt{FactoredSRPHA} blocks directly inside pretrained language models for long-horizon code execution and symbolic reasoning remains an exciting next step.
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We removed the two chief structural bottlenecks of gauge-free projective holonomy scans \citep{goulart2026gauge} without introducing a single hidden-state clamp. Factoring unitary readouts through learned orthonormal object-slot probes (\textbf{FactoredSlotHolonomySSM}) compresses $S_{20}$ readout memory by $2.20 \times 10^{18}\times$, enforces $\Ugrp(1)\wr S_n$ wreath-product gauge invariance and unistochastic Birkhoff geometry, restores $O(1/n)$ stabilizer loop closure, and sustains $100.0 \pm 0.0\%$ exact accuracy (max drift $3.46 \times 10^{-5}$) across $1{,}572{,}864$ step predictions at $T=16{,}384$. Extending the same frame with exact binary \texttt{sparsemax} semigroup resets (\textbf{FactoredSRPHA}) solves realistic $n \in \{12, 20\}$ multi-variable register programs across both scoped and $4{,}096$-step persistent execution with zero token-role oracle. Finally, per-head CE-gated Linear-to-Born homotopy (\textbf{UnifiedCPQCHSSM}) unifies sparse stride-$m=8$ supervision and high-diameter Coxeter $S_5$ at $100.0\%$ in one model while revealing---and algebraically eliminating---the $\Z_2$ even-stride parity-twist obstruction in $\SO(5)$.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+
+\section{Exact Parameter Budgets and Hyperparameters}
+\label{app:hyperparams}
+
+The strictly unclamped codebase is at \url{https://github.com/Tuafo/lyapunov-spectral-ssm} (branch \texttt{paper2-scale-s20}). Specifically:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Breakthrough~1 ($S_5, S_8, S_{10}, S_{20}$):} \texttt{FactoredSlotHolonomySSM} uses $K=4$ heads, $b=n$, $\beta_{\mathrm{init}}=0.40$, Pad\'e $[3/3]$ ($n_{\mathrm{sq}}=1$), $\tau_{\mathrm{init}}=16.0$, Halley--Polar chunk carry ($C=128$), $\text{lr}=0.04$, $\lambda_{\mathrm{MGH}}=8.0$, $\beta_{\mathrm{stab}}=\beta_{\mathrm{mono}}=0.5$, $\alpha=4.0$. Matched neural baselines use $2$ Pre-Norm+SwiGLU layers, $\text{lr}=2.5 \times 10^{-3}$, weight decay $0.01$, and widths $d=32$ ($S_{10}$) and $d=40/48$ ($S_{20}$).
+  \item \textbf{Multi-Register Program Execution ($n=12, 20$):} \texttt{FactoredSRPHA} uses identical holonomy hyperparameters plus learnable reset logits initialized at $z_{v,k} = -0.95$ ($r \approx 0.025$ at step~$0$, zero token-role oracle), trained for $600$ steps ($n=12$) and $700$ steps ($n=20$) at $T_{\mathrm{train}}=48$, batch size $48$, $p_{\mathrm{reset}}=0.04$, $p_{\mathrm{noop}}=0.30$. Matched \texttt{DeltaProduct} ($n_h=4$), \texttt{Gated DeltaNet}, and RoPE \texttt{Causal Transformer} (head dimension $16$ enabling Flash/MemEfficient SDPA at $T=4{,}096$) use equal step budgets and strictly $\ge$ parameter counts.
+  \item \textbf{Breakthrough~2 Unification ($S_5$ Sparse $m=8$ and Coxeter $L=16$):} \texttt{UnifiedCPQCHSSM} uses $K=8$, $b=4$, $\beta_{\mathrm{low}}=0.25$, $\beta_{\mathrm{high}}=1.2$, $\alpha_{\mathrm{hom}}=1.5$, EMA momentum $0.95$, $\text{lr}=0.03$, $\lambda_{\mathrm{MGH}}=12.0$ across both sparse $m=8$ ($1{,}100$ steps, batch $128$) and Coxeter $L=16$ ($850$ steps, batch $96$). \texttt{UnifiedSpinorSO5SSM} uses $K=8$, $b=5$, $\beta_{\mathrm{low}}=0.25$, $\beta_{\mathrm{high}}=1.0$, $\text{lr}=0.032$, $\lambda_{\mathrm{MGH}}=12.0$.
+\end{itemize}
+
+\end{document}

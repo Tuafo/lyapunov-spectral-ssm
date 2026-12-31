@@ -1,0 +1,2951 @@
+{
+ "meta": {
+  "version": "paper2_v1",
+  "title": "Paper-2 Breakthroughs: Factored Equivariant Object-Slot Probes (S_5..S_20) & Unified Holonomy Scans",
+  "utc": "2026-12-31T04:25:48.211320+00:00",
+  "mode": "rtx3060",
+  "device": "cuda",
+  "torch": "2.12.1+cu132",
+  "python": "3.11.9",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "git_commit": "e6c2a1f"
+ },
+ "config": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "compact": false,
+  "sn_specs": [
+   {
+    "n": 5,
+    "T_train": 16,
+    "steps": 280,
+    "bs": 64,
+    "eval_horizons": {
+     "T16": [
+      32,
+      16
+     ],
+     "T512": [
+      8,
+      512
+     ],
+     "T4096": [
+      4,
+      4096
+     ]
+    },
+    "baselines": []
+   },
+   {
+    "n": 8,
+    "T_train": 24,
+    "steps": 360,
+    "bs": 64,
+    "eval_horizons": {
+     "T24": [
+      32,
+      24
+     ],
+     "T512": [
+      8,
+      512
+     ],
+     "T4096": [
+      4,
+      4096
+     ]
+    },
+    "baselines": []
+   },
+   {
+    "n": 10,
+    "T_train": 32,
+    "steps": 400,
+    "bs": 64,
+    "eval_horizons": {
+     "T32": [
+      32,
+      32
+     ],
+     "T512": [
+      8,
+      512
+     ],
+     "T4096": [
+      4,
+      4096
+     ]
+    },
+    "baselines": [
+     "deltaproduct_nh4",
+     "gated_deltanet"
+    ]
+   },
+   {
+    "n": 20,
+    "T_train": 48,
+    "steps": 500,
+    "bs": 48,
+    "eval_horizons": {
+     "T48": [
+      24,
+      48
+     ],
+     "T512": [
+      6,
+      512
+     ],
+     "T4096": [
+      4,
+      4096
+     ]
+    },
+    "baselines": [
+     "deltaproduct_nh4",
+     "gated_deltanet"
+    ]
+   }
+  ],
+  "sparse_m8_steps": 1100,
+  "sparse_m8_bs": 128,
+  "sparse_m8_eval": {
+   "T64_m8": [
+    64,
+    64,
+    8
+   ],
+   "T4096_m8": [
+    4,
+    4096,
+    8
+   ],
+   "T4096_all": [
+    4,
+    4096,
+    1
+   ]
+  },
+  "coxeter_steps": 850,
+  "coxeter_bs": 96,
+  "coxeter_eval": {
+   "T64": [
+    64,
+    64
+   ],
+   "T512": [
+    16,
+    512
+   ],
+   "T4096": [
+    4,
+    4096
+   ]
+  },
+  "audit_T_s20": 4096,
+  "max_minutes": 60.0
+ },
+ "audits": {
+  "wreath_product_gauge_invariance": {
+   "max_abs_diff": {
+    "S_5": 7.62939453125e-06,
+    "S_10": 1.621246337890625e-05,
+    "S_20": 1.430511474609375e-05
+   },
+   "unistochastic_sum_err": {
+    "S_5": 1.1920928955078125e-06,
+    "S_10": 1.0728836059570312e-06,
+    "S_20": 1.1920928955078125e-06
+   },
+   "explicit_adjoint_equiv_err": {
+    "S_5": 4.172325134277344e-07,
+    "S_10": 3.5762786865234375e-07
+   },
+   "pass": true
+  },
+  "memory_scaling": {
+   "S_5": {
+    "n": 5,
+    "n_states_str": "120",
+    "n_states_sci": "1.200e+02",
+    "K": 4,
+    "monolithic_readout_params_sci": "1.536e+04",
+    "monolithic_readout_gb_fp32_sci": "6.144e-05",
+    "factored_readout_params": 200,
+    "factored_total_params": 1405,
+    "readout_compression_ratio_sci": "7.680e+01"
+   },
+   "S_8": {
+    "n": 8,
+    "n_states_str": "40320",
+    "n_states_sci": "4.032e+04",
+    "K": 4,
+    "monolithic_readout_params_sci": "1.581e+07",
+    "monolithic_readout_gb_fp32_sci": "6.322e-02",
+    "factored_readout_params": 512,
+    "factored_total_params": 5125,
+    "readout_compression_ratio_sci": "3.087e+04"
+   },
+   "S_10": {
+    "n": 10,
+    "n_states_str": "3628800",
+    "n_states_sci": "3.629e+06",
+    "K": 4,
+    "monolithic_readout_params_sci": "2.351e+09",
+    "monolithic_readout_gb_fp32_sci": "9.406e+00",
+    "factored_readout_params": 800,
+    "factored_total_params": 9605,
+    "readout_compression_ratio_sci": "2.939e+06"
+   },
+   "S_20": {
+    "n": 20,
+    "n_states_str": "2432902008176640000",
+    "n_states_sci": "2.433e+18",
+    "K": 4,
+    "monolithic_readout_params_sci": "7.026e+21",
+    "monolithic_readout_gb_fp32_sci": "2.810e+13",
+    "factored_readout_params": 3200,
+    "factored_total_params": 70405,
+    "readout_compression_ratio_sci": "2.196e+18"
+   }
+  },
+  "s20_halley_polar_drift": {
+   "T": 4096,
+   "max_unitary_drift": 2.706799205043353e-05,
+   "max_state_norm": 6.32455587387085,
+   "pass": true
+  },
+  "unified_eval_invariance_and_so5": {
+   "unified_cpqch_eval_gamma_min": 1.0,
+   "unified_cpqch_pu4_max_abs_diff": 5.960464477539062e-07,
+   "unified_cpqch_z2_minus_I_diff": 0.0,
+   "unified_so5_det_minus_1_err": 5.960464477539062e-07,
+   "unified_so5_unitary_drift": 4.721869686363789e-07,
+   "pass": true
+  },
+  "all_pass": true
+ },
+ "breakthrough1_factored_sn": [
+  {
+   "n": 5,
+   "n_states_sci": "1.200e+02",
+   "model": "factored_slot_holonomy",
+   "seed": 0,
+   "T_train": 16,
+   "step_budget": 280,
+   "params": 1405,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 5,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 1.4e-05,
+    "final_ce": 2e-06,
+    "final_mgh": 1e-06,
+    "steps_run": 280,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 19.84
+   },
+   "eval": {
+    "T16": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 3.843861122732051e-06,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.3218999558594078e-05,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.3750701075186953e-05,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    }
+   },
+   "sec": 24.14
+  },
+  {
+   "n": 5,
+   "n_states_sci": "1.200e+02",
+   "model": "factored_slot_holonomy",
+   "seed": 1,
+   "T_train": 16,
+   "step_budget": 280,
+   "params": 1405,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 5,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 1.4e-05,
+    "final_ce": 2e-06,
+    "final_mgh": 1e-06,
+    "steps_run": 280,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 14.58
+   },
+   "eval": {
+    "T16": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 3.117742153335712e-06,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.5614996300428174e-05,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.8107932191924192e-05,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    }
+   },
+   "sec": 15.35
+  },
+  {
+   "n": 5,
+   "n_states_sci": "1.200e+02",
+   "model": "factored_slot_holonomy",
+   "seed": 2,
+   "T_train": 16,
+   "step_budget": 280,
+   "params": 1405,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 5,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 1.4e-05,
+    "final_ce": 2e-06,
+    "final_mgh": 1e-06,
+    "steps_run": 280,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 15.25
+   },
+   "eval": {
+    "T16": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 4.520958100329153e-06,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.443922494421713e-05,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.611914351291489e-05,
+     "max_state_norm": 4.4721360206604,
+     "finite": true
+    }
+   },
+   "sec": 16.05
+  },
+  {
+   "n": 8,
+   "n_states_sci": "4.032e+04",
+   "model": "factored_slot_holonomy",
+   "seed": 0,
+   "T_train": 24,
+   "step_budget": 360,
+   "params": 5125,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 8,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 2.1e-05,
+    "final_ce": 5e-06,
+    "final_mgh": 1e-06,
+    "steps_run": 360,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 20.1
+   },
+   "eval": {
+    "T24": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 4.354374141257722e-06,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.727093149384018e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.7110725821112283e-05,
+     "max_state_norm": 5.656854629516602,
+     "finite": true
+    }
+   },
+   "sec": 20.92
+  },
+  {
+   "n": 8,
+   "n_states_sci": "4.032e+04",
+   "model": "factored_slot_holonomy",
+   "seed": 1,
+   "T_train": 24,
+   "step_budget": 360,
+   "params": 5125,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 8,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 2.1e-05,
+    "final_ce": 5e-06,
+    "final_mgh": 1e-06,
+    "steps_run": 360,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 19.81
+   },
+   "eval": {
+    "T24": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 5.704273462470155e-06,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.327550100744702e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.456214679114055e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 20.58
+  },
+  {
+   "n": 8,
+   "n_states_sci": "4.032e+04",
+   "model": "factored_slot_holonomy",
+   "seed": 2,
+   "T_train": 24,
+   "step_budget": 360,
+   "params": 5125,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 8,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 2.1e-05,
+    "final_ce": 5e-06,
+    "final_mgh": 1e-06,
+    "steps_run": 360,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 19.94
+   },
+   "eval": {
+    "T24": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 5.455008249555249e-06,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.461276926624123e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.420011514914222e-05,
+     "max_state_norm": 5.656854629516602,
+     "finite": true
+    }
+   },
+   "sec": 20.75
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "factored_slot_holonomy",
+   "seed": 0,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 9605,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 10,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 3.4e-05,
+    "final_ce": 1e-05,
+    "final_mgh": 2e-06,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 22.79
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 7.3032192631217185e-06,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.116661380568985e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.2904005163582042e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    }
+   },
+   "sec": 23.54
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "factored_slot_holonomy",
+   "seed": 1,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 9605,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 10,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 3.3e-05,
+    "final_ce": 1e-05,
+    "final_mgh": 1e-06,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 21.2
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 6.789779945393093e-06,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.2706719391862862e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.25687963393284e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    }
+   },
+   "sec": 21.87
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "factored_slot_holonomy",
+   "seed": 2,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 9605,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 10,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 3.5e-05,
+    "final_ce": 1.1e-05,
+    "final_mgh": 2e-06,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 19.66
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 7.507163445552578e-06,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.286501694470644e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.321789725101553e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    }
+   },
+   "sec": 20.34
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "deltaproduct_nh4",
+   "seed": 0,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 37916,
+   "arch_meta": {
+    "model": "deltaproduct_nh4",
+    "params": 37916,
+    "d_model": 32,
+    "n_layers": 2,
+    "target_params": 9605
+   },
+   "train": {
+    "final_loss": 1.632906,
+    "final_ce": 1.632906,
+    "final_mgh": 0.0,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 40.86
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 34.8,
+     "exact_acc": 6.15,
+     "bijection_rate": 14.75,
+     "max_unitary_drift": null,
+     "max_state_norm": 18.798486709594727,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 12.07,
+     "exact_acc": 0.42,
+     "bijection_rate": 1.0,
+     "max_unitary_drift": null,
+     "max_state_norm": 19.382062911987305,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 9.9,
+     "exact_acc": 0.05,
+     "bijection_rate": 0.11,
+     "max_unitary_drift": null,
+     "max_state_norm": 20.173559188842773,
+     "finite": true
+    }
+   },
+   "sec": 41.79
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "deltaproduct_nh4",
+   "seed": 1,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 37916,
+   "arch_meta": {
+    "model": "deltaproduct_nh4",
+    "params": 37916,
+    "d_model": 32,
+    "n_layers": 2,
+    "target_params": 9605
+   },
+   "train": {
+    "final_loss": 1.605044,
+    "final_ce": 1.605044,
+    "final_mgh": 0.0,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 32.49
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 35.66,
+     "exact_acc": 7.13,
+     "bijection_rate": 14.26,
+     "max_unitary_drift": null,
+     "max_state_norm": 18.892498016357422,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 12.09,
+     "exact_acc": 0.51,
+     "bijection_rate": 1.29,
+     "max_unitary_drift": null,
+     "max_state_norm": 21.531959533691406,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 9.88,
+     "exact_acc": 0.05,
+     "bijection_rate": 0.15,
+     "max_unitary_drift": null,
+     "max_state_norm": 21.018590927124023,
+     "finite": true
+    }
+   },
+   "sec": 33.21
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "deltaproduct_nh4",
+   "seed": 2,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 37916,
+   "arch_meta": {
+    "model": "deltaproduct_nh4",
+    "params": 37916,
+    "d_model": 32,
+    "n_layers": 2,
+    "target_params": 9605
+   },
+   "train": {
+    "final_loss": 1.612939,
+    "final_ce": 1.612939,
+    "final_mgh": 0.0,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 31.14
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 35.53,
+     "exact_acc": 6.64,
+     "bijection_rate": 14.55,
+     "max_unitary_drift": null,
+     "max_state_norm": 17.112564086914062,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 12.01,
+     "exact_acc": 0.49,
+     "bijection_rate": 1.42,
+     "max_unitary_drift": null,
+     "max_state_norm": 18.08648681640625,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 10.14,
+     "exact_acc": 0.05,
+     "bijection_rate": 0.37,
+     "max_unitary_drift": null,
+     "max_state_norm": 17.91056251525879,
+     "finite": true
+    }
+   },
+   "sec": 31.88
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "gated_deltanet",
+   "seed": 0,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 28732,
+   "arch_meta": {
+    "model": "gated_deltanet",
+    "params": 28732,
+    "d_model": 32,
+    "n_layers": 2,
+    "target_params": 9605
+   },
+   "train": {
+    "final_loss": 1.678663,
+    "final_ce": 1.678663,
+    "final_mgh": 0.0,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 30.58
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 32.76,
+     "exact_acc": 4.3,
+     "bijection_rate": 20.21,
+     "max_unitary_drift": null,
+     "max_state_norm": 7.670878887176514,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 12.0,
+     "exact_acc": 0.24,
+     "bijection_rate": 1.37,
+     "max_unitary_drift": null,
+     "max_state_norm": 9.799617767333984,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 10.19,
+     "exact_acc": 0.05,
+     "bijection_rate": 0.18,
+     "max_unitary_drift": null,
+     "max_state_norm": 9.899691581726074,
+     "finite": true
+    }
+   },
+   "sec": 31.25
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "gated_deltanet",
+   "seed": 1,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 28732,
+   "arch_meta": {
+    "model": "gated_deltanet",
+    "params": 28732,
+    "d_model": 32,
+    "n_layers": 2,
+    "target_params": 9605
+   },
+   "train": {
+    "final_loss": 1.661922,
+    "final_ce": 1.661922,
+    "final_mgh": 0.0,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 25.04
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 33.53,
+     "exact_acc": 4.69,
+     "bijection_rate": 15.82,
+     "max_unitary_drift": null,
+     "max_state_norm": 7.260911464691162,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 11.96,
+     "exact_acc": 0.27,
+     "bijection_rate": 0.9,
+     "max_unitary_drift": null,
+     "max_state_norm": 8.540616035461426,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 9.83,
+     "exact_acc": 0.04,
+     "bijection_rate": 0.1,
+     "max_unitary_drift": null,
+     "max_state_norm": 8.887335777282715,
+     "finite": true
+    }
+   },
+   "sec": 25.68
+  },
+  {
+   "n": 10,
+   "n_states_sci": "3.629e+06",
+   "model": "gated_deltanet",
+   "seed": 2,
+   "T_train": 32,
+   "step_budget": 400,
+   "params": 28732,
+   "arch_meta": {
+    "model": "gated_deltanet",
+    "params": 28732,
+    "d_model": 32,
+    "n_layers": 2,
+    "target_params": 9605
+   },
+   "train": {
+    "final_loss": 1.657071,
+    "final_ce": 1.657071,
+    "final_mgh": 0.0,
+    "steps_run": 400,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 24.19
+   },
+   "eval": {
+    "T32": {
+     "slot_acc": 33.48,
+     "exact_acc": 4.49,
+     "bijection_rate": 18.36,
+     "max_unitary_drift": null,
+     "max_state_norm": 8.063658714294434,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 12.06,
+     "exact_acc": 0.24,
+     "bijection_rate": 0.95,
+     "max_unitary_drift": null,
+     "max_state_norm": 10.020001411437988,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 9.86,
+     "exact_acc": 0.04,
+     "bijection_rate": 0.31,
+     "max_unitary_drift": null,
+     "max_state_norm": 10.038476943969727,
+     "finite": true
+    }
+   },
+   "sec": 24.9
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "factored_slot_holonomy",
+   "seed": 0,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 70405,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 20,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 0.010748,
+    "final_ce": 8.1e-05,
+    "final_mgh": 0.001323,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 26.7
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.4013635336596053e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.812665479723364e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 3.2131520129041746e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    }
+   },
+   "sec": 27.44
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "factored_slot_holonomy",
+   "seed": 1,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 70405,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 20,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 0.017002,
+    "final_ce": 7.9e-05,
+    "final_mgh": 0.002105,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 26.27
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.3589617083198391e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.841792047547642e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.782785850286018e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    }
+   },
+   "sec": 27.06
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "factored_slot_holonomy",
+   "seed": 2,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 70405,
+   "arch_meta": {
+    "n_heads": 4,
+    "b_dim": 20,
+    "readout": "factored_slot_born"
+   },
+   "train": {
+    "final_loss": 0.001725,
+    "final_ce": 5.1e-05,
+    "final_mgh": 0.000203,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 26.22
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 1.2464672181522474e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.5955532692023553e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 100.0,
+     "exact_acc": 100.0,
+     "bijection_rate": 100.0,
+     "max_unitary_drift": 2.7090653020422906e-05,
+     "max_state_norm": 8.9442720413208,
+     "finite": true
+    }
+   },
+   "sec": 27.05
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "deltaproduct_nh4",
+   "seed": 0,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 70706,
+   "arch_meta": {
+    "model": "deltaproduct_nh4",
+    "params": 70706,
+    "d_model": 40,
+    "n_layers": 2,
+    "target_params": 70405
+   },
+   "train": {
+    "final_loss": 1.629783,
+    "final_ce": 1.629783,
+    "final_mgh": 0.0,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 42.56
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 35.82,
+     "exact_acc": 1.91,
+     "bijection_rate": 23.7,
+     "max_unitary_drift": null,
+     "max_state_norm": 16.929412841796875,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 11.55,
+     "exact_acc": 0.1,
+     "bijection_rate": 2.34,
+     "max_unitary_drift": null,
+     "max_state_norm": 23.033920288085938,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 5.91,
+     "exact_acc": 0.01,
+     "bijection_rate": 0.63,
+     "max_unitary_drift": null,
+     "max_state_norm": 25.65959358215332,
+     "finite": true
+    }
+   },
+   "sec": 43.51
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "deltaproduct_nh4",
+   "seed": 1,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 70706,
+   "arch_meta": {
+    "model": "deltaproduct_nh4",
+    "params": 70706,
+    "d_model": 40,
+    "n_layers": 2,
+    "target_params": 70405
+   },
+   "train": {
+    "final_loss": 1.626297,
+    "final_ce": 1.626297,
+    "final_mgh": 0.0,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 49.12
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 35.72,
+     "exact_acc": 1.82,
+     "bijection_rate": 22.4,
+     "max_unitary_drift": null,
+     "max_state_norm": 16.6901798248291,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 11.32,
+     "exact_acc": 0.23,
+     "bijection_rate": 2.77,
+     "max_unitary_drift": null,
+     "max_state_norm": 20.954483032226562,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 5.94,
+     "exact_acc": 0.02,
+     "bijection_rate": 2.87,
+     "max_unitary_drift": null,
+     "max_state_norm": 23.082714080810547,
+     "finite": true
+    }
+   },
+   "sec": 50.06
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "deltaproduct_nh4",
+   "seed": 2,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 70706,
+   "arch_meta": {
+    "model": "deltaproduct_nh4",
+    "params": 70706,
+    "d_model": 40,
+    "n_layers": 2,
+    "target_params": 70405
+   },
+   "train": {
+    "final_loss": 1.626984,
+    "final_ce": 1.626984,
+    "final_mgh": 0.0,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 52.0
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 35.96,
+     "exact_acc": 2.6,
+     "bijection_rate": 31.16,
+     "max_unitary_drift": null,
+     "max_state_norm": 17.100631713867188,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 10.79,
+     "exact_acc": 0.2,
+     "bijection_rate": 3.45,
+     "max_unitary_drift": null,
+     "max_state_norm": 21.807687759399414,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 5.91,
+     "exact_acc": 0.02,
+     "bijection_rate": 0.63,
+     "max_unitary_drift": null,
+     "max_state_norm": 23.234375,
+     "finite": true
+    }
+   },
+   "sec": 52.93
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "gated_deltanet",
+   "seed": 0,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 76844,
+   "arch_meta": {
+    "model": "gated_deltanet",
+    "params": 76844,
+    "d_model": 48,
+    "n_layers": 2,
+    "target_params": 70405
+   },
+   "train": {
+    "final_loss": 1.633972,
+    "final_ce": 1.633972,
+    "final_mgh": 0.0,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 38.19
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 35.92,
+     "exact_acc": 2.0,
+     "bijection_rate": 29.77,
+     "max_unitary_drift": null,
+     "max_state_norm": 11.556448936462402,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 11.84,
+     "exact_acc": 0.13,
+     "bijection_rate": 2.64,
+     "max_unitary_drift": null,
+     "max_state_norm": 15.745041847229004,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 6.14,
+     "exact_acc": 0.02,
+     "bijection_rate": 2.58,
+     "max_unitary_drift": null,
+     "max_state_norm": 18.365127563476562,
+     "finite": true
+    }
+   },
+   "sec": 39.18
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "gated_deltanet",
+   "seed": 1,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 76844,
+   "arch_meta": {
+    "model": "gated_deltanet",
+    "params": 76844,
+    "d_model": 48,
+    "n_layers": 2,
+    "target_params": 70405
+   },
+   "train": {
+    "final_loss": 1.615751,
+    "final_ce": 1.615751,
+    "final_mgh": 0.0,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 41.06
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 35.64,
+     "exact_acc": 2.34,
+     "bijection_rate": 25.17,
+     "max_unitary_drift": null,
+     "max_state_norm": 9.30107593536377,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 10.93,
+     "exact_acc": 0.29,
+     "bijection_rate": 2.9,
+     "max_unitary_drift": null,
+     "max_state_norm": 14.273003578186035,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 5.69,
+     "exact_acc": 0.03,
+     "bijection_rate": 0.31,
+     "max_unitary_drift": null,
+     "max_state_norm": 15.955771446228027,
+     "finite": true
+    }
+   },
+   "sec": 41.76
+  },
+  {
+   "n": 20,
+   "n_states_sci": "2.433e+18",
+   "model": "gated_deltanet",
+   "seed": 2,
+   "T_train": 48,
+   "step_budget": 500,
+   "params": 76844,
+   "arch_meta": {
+    "model": "gated_deltanet",
+    "params": 76844,
+    "d_model": 48,
+    "n_layers": 2,
+    "target_params": 70405
+   },
+   "train": {
+    "final_loss": 1.633456,
+    "final_ce": 1.633456,
+    "final_mgh": 0.0,
+    "steps_run": 500,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 35.13
+   },
+   "eval": {
+    "T48": {
+     "slot_acc": 35.95,
+     "exact_acc": 2.17,
+     "bijection_rate": 26.13,
+     "max_unitary_drift": null,
+     "max_state_norm": 8.8009672164917,
+     "finite": true
+    },
+    "T512": {
+     "slot_acc": 11.66,
+     "exact_acc": 0.2,
+     "bijection_rate": 5.31,
+     "max_unitary_drift": null,
+     "max_state_norm": 12.200135231018066,
+     "finite": true
+    },
+    "T4096": {
+     "slot_acc": 5.7,
+     "exact_acc": 0.02,
+     "bijection_rate": 5.52,
+     "max_unitary_drift": null,
+     "max_state_norm": 13.719220161437988,
+     "finite": true
+    }
+   },
+   "sec": 35.87
+  }
+ ],
+ "breakthrough2_unification": [
+  {
+   "regime": "s5_sparse_m8",
+   "model": "unified_cpqch_homotopy",
+   "seed": 0,
+   "step_budget": 1100,
+   "params": 32265,
+   "train": {
+    "final_loss": 3.55685,
+    "final_ce": 0.006115,
+    "final_mgh": 0.0,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 46.11,
+    "final_gamma_max": 0.9911,
+    "final_gamma_mean": 0.2476
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.416582745150663e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.806114025588613e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.8099530027247965e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 47.59
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "unified_cpqch_homotopy",
+   "seed": 1,
+   "step_budget": 1100,
+   "params": 32265,
+   "train": {
+    "final_loss": 3.557588,
+    "final_ce": 0.009592,
+    "final_mgh": 1e-06,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 52.19,
+    "final_gamma_max": 0.986,
+    "final_gamma_mean": 0.2311
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.204176078317687e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.4223672880907543e-05,
+     "max_state_norm": 5.65685510635376,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.468814818712417e-05,
+     "max_state_norm": 5.656854629516602,
+     "finite": true
+    }
+   },
+   "sec": 53.46
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "unified_cpqch_homotopy",
+   "seed": 2,
+   "step_budget": 1100,
+   "params": 32265,
+   "train": {
+    "final_loss": 4.067502,
+    "final_ce": 0.013239,
+    "final_mgh": 0.0,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 48.8,
+    "final_gamma_max": 0.9818,
+    "final_gamma_mean": 0.1236
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.2515183698269539e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.313550612598192e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.3295038772630505e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 50.37
+  },
+  {
+   "regime": "coxeter_s5_L16",
+   "model": "unified_cpqch_homotopy",
+   "seed": 0,
+   "step_budget": 850,
+   "params": 31753,
+   "train": {
+    "final_loss": 1.971907,
+    "final_ce": 0.001396,
+    "final_mgh": 0.003689,
+    "steps_run": 850,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 36.19,
+    "final_gamma_max": 0.9988,
+    "final_gamma_mean": 0.4364
+   },
+   "eval": {
+    "T64": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.3375969501794316e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T512": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.5543726223986596e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.6252617317368276e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "braid_relator": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 6.500468316517072e-06,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 36.9
+  },
+  {
+   "regime": "coxeter_s5_L16",
+   "model": "unified_cpqch_homotopy",
+   "seed": 1,
+   "step_budget": 850,
+   "params": 31753,
+   "train": {
+    "final_loss": 1.79743,
+    "final_ce": 0.002084,
+    "final_mgh": 1e-06,
+    "steps_run": 850,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 39.51,
+    "final_gamma_max": 0.998,
+    "final_gamma_mean": 0.5011
+   },
+   "eval": {
+    "T64": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.172636984847486e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T512": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.0407200281624682e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.345866414543707e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "braid_relator": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 5.977960427117068e-06,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 40.23
+  },
+  {
+   "regime": "coxeter_s5_L16",
+   "model": "unified_cpqch_homotopy",
+   "seed": 2,
+   "step_budget": 850,
+   "params": 31753,
+   "train": {
+    "final_loss": 1.690118,
+    "final_ce": 0.0019,
+    "final_mgh": 7e-06,
+    "steps_run": 850,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 33.71,
+    "final_gamma_max": 0.9981,
+    "final_gamma_mean": 0.5046
+   },
+   "eval": {
+    "T64": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.841190351115074e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T512": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 3.4115862945327535e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 3.4170741855632514e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "braid_relator": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 8.336080099979881e-06,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 34.39
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "unified_spinor_so5",
+   "seed": 0,
+   "step_budget": 1100,
+   "params": 25209,
+   "train": {
+    "final_loss": 3.372983,
+    "final_ce": 0.014794,
+    "final_mgh": 1e-06,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 40.85
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.2344165043032262e-05,
+     "max_state_norm": 6.324557781219482,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.4122347895172425e-05,
+     "max_state_norm": 6.324558734893799,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.3824541131034493e-05,
+     "max_state_norm": 6.324558258056641,
+     "finite": true
+    }
+   },
+   "sec": 42.05
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "unified_spinor_so5",
+   "seed": 1,
+   "step_budget": 1100,
+   "params": 25209,
+   "train": {
+    "final_loss": 2.897319,
+    "final_ce": 0.007411,
+    "final_mgh": 0.0,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 42.18
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 9.78946263785474e-06,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.9174758563167416e-05,
+     "max_state_norm": 6.32455587387085,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 50.0,
+     "acc": 50.0,
+     "parity_acc": 50.0,
+     "max_unitary_drift": 1.8239546989207156e-05,
+     "max_state_norm": 6.32455587387085,
+     "finite": true
+    }
+   },
+   "sec": 43.39
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "unified_spinor_so5",
+   "seed": 2,
+   "step_budget": 1100,
+   "params": 25209,
+   "train": {
+    "final_loss": 3.546105,
+    "final_ce": 0.010888,
+    "final_mgh": 0.000241,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 40.89
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.1567952242330648e-05,
+     "max_state_norm": 6.324555397033691,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.0527129890979268e-05,
+     "max_state_norm": 6.32455587387085,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 50.0,
+     "acc": 50.0,
+     "parity_acc": 50.0,
+     "max_unitary_drift": 2.0242407117621042e-05,
+     "max_state_norm": 6.32455587387085,
+     "finite": true
+    }
+   },
+   "sec": 42.01
+  },
+  {
+   "regime": "coxeter_s5_L16",
+   "model": "unified_spinor_so5",
+   "seed": 0,
+   "step_budget": 850,
+   "params": 24809,
+   "train": {
+    "final_loss": 2.251558,
+    "final_ce": 0.000867,
+    "final_mgh": 0.010115,
+    "steps_run": 850,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 27.63
+   },
+   "eval": {
+    "T64": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.6160422092070803e-05,
+     "max_state_norm": 6.324561595916748,
+     "finite": true
+    },
+    "T512": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 3.1349973141914234e-05,
+     "max_state_norm": 6.32456636428833,
+     "finite": true
+    },
+    "T4096": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 3.2628919143462554e-05,
+     "max_state_norm": 6.324567794799805,
+     "finite": true
+    },
+    "braid_relator": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 6.744123766111443e-06,
+     "max_state_norm": 6.324558734893799,
+     "finite": true
+    }
+   },
+   "sec": 28.3
+  },
+  {
+   "regime": "coxeter_s5_L16",
+   "model": "unified_spinor_so5",
+   "seed": 1,
+   "step_budget": 850,
+   "params": 24809,
+   "train": {
+    "final_loss": 2.182629,
+    "final_ce": 0.000646,
+    "final_mgh": 0.008143,
+    "steps_run": 850,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 27.85
+   },
+   "eval": {
+    "T64": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.3642048543260898e-05,
+     "max_state_norm": 6.324557781219482,
+     "finite": true
+    },
+    "T512": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.6527970476308838e-05,
+     "max_state_norm": 6.324558258056641,
+     "finite": true
+    },
+    "T4096": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.4604034479125403e-05,
+     "max_state_norm": 6.324558734893799,
+     "finite": true
+    },
+    "braid_relator": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 5.751360276917694e-06,
+     "max_state_norm": 6.324556350708008,
+     "finite": true
+    }
+   },
+   "sec": 28.6
+  },
+  {
+   "regime": "coxeter_s5_L16",
+   "model": "unified_spinor_so5",
+   "seed": 2,
+   "step_budget": 850,
+   "params": 24809,
+   "train": {
+    "final_loss": 2.249459,
+    "final_ce": 0.001352,
+    "final_mgh": 0.008139,
+    "steps_run": 850,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 27.21
+   },
+   "eval": {
+    "T64": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.2354755199339706e-05,
+     "max_state_norm": 6.324559211730957,
+     "finite": true
+    },
+    "T512": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.3551478079752997e-05,
+     "max_state_norm": 6.324560642242432,
+     "finite": true
+    },
+    "T4096": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 2.4453245714539662e-05,
+     "max_state_norm": 6.32456111907959,
+     "finite": true
+    },
+    "braid_relator": {
+     "s5_acc": 100.0,
+     "acc": 100.0,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 6.298101197899086e-06,
+     "max_state_norm": 6.324557304382324,
+     "finite": true
+    }
+   },
+   "sec": 27.87
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "ablation_cpqch_no_homotopy",
+   "seed": 0,
+   "step_budget": 1100,
+   "params": 32265,
+   "train": {
+    "final_loss": 9.526472,
+    "final_ce": 4.738899,
+    "final_mgh": 0.0,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 47.66,
+    "final_gamma_max": 0.0008,
+    "final_gamma_mean": 0.0008
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 1.56,
+     "acc": 1.56,
+     "parity_acc": 59.18,
+     "max_unitary_drift": 1.5135827197809704e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 0.78,
+     "acc": 0.78,
+     "parity_acc": 48.88,
+     "max_unitary_drift": 3.0065401006140746e-05,
+     "max_state_norm": 5.656854629516602,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 0.74,
+     "acc": 0.74,
+     "parity_acc": 49.73,
+     "max_unitary_drift": 3.076470238738693e-05,
+     "max_state_norm": 5.656854629516602,
+     "finite": true
+    }
+   },
+   "sec": 48.93
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "ablation_cpqch_no_homotopy",
+   "seed": 1,
+   "step_budget": 1100,
+   "params": 32265,
+   "train": {
+    "final_loss": 9.579586,
+    "final_ce": 4.788087,
+    "final_mgh": 0.0,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 44.71,
+    "final_gamma_max": 0.0008,
+    "final_gamma_mean": 0.0008
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 0.39,
+     "acc": 0.39,
+     "parity_acc": 47.85,
+     "max_unitary_drift": 1.3588365618488751e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 0.88,
+     "acc": 0.88,
+     "parity_acc": 49.56,
+     "max_unitary_drift": 2.5793367967708036e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 0.83,
+     "acc": 0.83,
+     "parity_acc": 50.74,
+     "max_unitary_drift": 2.665816828084644e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 45.98
+  },
+  {
+   "regime": "s5_sparse_m8",
+   "model": "ablation_cpqch_no_homotopy",
+   "seed": 2,
+   "step_budget": 1100,
+   "params": 32265,
+   "train": {
+    "final_loss": 8.818154,
+    "final_ce": 4.071027,
+    "final_mgh": 0.0,
+    "steps_run": 1100,
+    "nonfinite_steps": 0,
+    "time_capped": false,
+    "train_sec": 44.16,
+    "final_gamma_max": 0.0022,
+    "final_gamma_mean": 0.0009
+   },
+   "eval": {
+    "T64_m8": {
+     "s5_acc": 3.12,
+     "acc": 3.12,
+     "parity_acc": 100.0,
+     "max_unitary_drift": 1.1649064617813565e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_m8": {
+     "s5_acc": 0.73,
+     "acc": 0.73,
+     "parity_acc": 46.88,
+     "max_unitary_drift": 2.1530100639211014e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    },
+    "T4096_all": {
+     "s5_acc": 0.82,
+     "acc": 0.82,
+     "parity_acc": 49.94,
+     "max_unitary_drift": 2.2367132260114886e-05,
+     "max_state_norm": 5.656854152679443,
+     "finite": true
+    }
+   },
+   "sec": 45.41
+  }
+ ],
+ "elapsed_sec": 1337.23,
+ "summary": {
+  "breakthrough1_factored_sn": {
+   "S_5": {
+    "factored_slot_holonomy": {
+     "params": 1405,
+     "T16": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 4.520958100329153e-06,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.443922494421713e-05,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.611914351291489e-05,
+      "all_finite": true
+     }
+    }
+   },
+   "S_8": {
+    "factored_slot_holonomy": {
+     "params": 5125,
+     "T24": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 5.704273462470155e-06,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.461276926624123e-05,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.456214679114055e-05,
+      "all_finite": true
+     }
+    }
+   },
+   "S_10": {
+    "factored_slot_holonomy": {
+     "params": 9605,
+     "T32": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 7.507163445552578e-06,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.286501694470644e-05,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.321789725101553e-05,
+      "all_finite": true
+     }
+    },
+    "deltaproduct_nh4": {
+     "params": 37916,
+     "T32": {
+      "slot_acc": {
+       "mean": 35.33,
+       "std": 0.38,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 6.64,
+       "std": 0.4,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 14.52,
+       "std": 0.2,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 12.06,
+       "std": 0.03,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.47,
+       "std": 0.04,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 1.24,
+       "std": 0.18,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 9.97,
+       "std": 0.12,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.05,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 0.21,
+       "std": 0.11,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     }
+    },
+    "gated_deltanet": {
+     "params": 28732,
+     "T32": {
+      "slot_acc": {
+       "mean": 33.26,
+       "std": 0.35,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 4.49,
+       "std": 0.16,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 18.13,
+       "std": 1.8,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 12.01,
+       "std": 0.04,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.25,
+       "std": 0.01,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 1.07,
+       "std": 0.21,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 9.96,
+       "std": 0.16,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.04,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 0.2,
+       "std": 0.09,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     }
+    }
+   },
+   "S_20": {
+    "factored_slot_holonomy": {
+     "params": 70405,
+     "T48": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 1.4013635336596053e-05,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.841792047547642e-05,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 3.2131520129041746e-05,
+      "all_finite": true
+     }
+    },
+    "deltaproduct_nh4": {
+     "params": 70706,
+     "T48": {
+      "slot_acc": {
+       "mean": 35.83,
+       "std": 0.1,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 2.11,
+       "std": 0.35,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 25.75,
+       "std": 3.86,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 11.22,
+       "std": 0.32,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.18,
+       "std": 0.06,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 2.85,
+       "std": 0.46,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 5.92,
+       "std": 0.01,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.02,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 1.38,
+       "std": 1.06,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     }
+    },
+    "gated_deltanet": {
+     "params": 76844,
+     "T48": {
+      "slot_acc": {
+       "mean": 35.84,
+       "std": 0.14,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 2.17,
+       "std": 0.14,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 27.02,
+       "std": 1.98,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T512": {
+      "slot_acc": {
+       "mean": 11.48,
+       "std": 0.39,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.21,
+       "std": 0.07,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 3.62,
+       "std": 1.2,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     },
+     "T4096": {
+      "slot_acc": {
+       "mean": 5.84,
+       "std": 0.21,
+       "n": 3
+      },
+      "exact_acc": {
+       "mean": 0.02,
+       "std": 0.0,
+       "n": 3
+      },
+      "bijection_rate": {
+       "mean": 2.8,
+       "std": 2.13,
+       "n": 3
+      },
+      "max_unitary_drift": null,
+      "all_finite": true
+     }
+    }
+   }
+  },
+  "breakthrough2_unification": {
+   "s5_sparse_m8": {
+    "unified_cpqch_homotopy": {
+     "params": 32265,
+     "T64_m8": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 1.416582745150663e-05,
+      "all_finite": true
+     },
+     "T4096_m8": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.806114025588613e-05,
+      "all_finite": true
+     },
+     "T4096_all": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.8099530027247965e-05,
+      "all_finite": true
+     }
+    },
+    "unified_spinor_so5": {
+     "params": 25209,
+     "T64_m8": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 1.2344165043032262e-05,
+      "all_finite": true
+     },
+     "T4096_m8": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 2.4122347895172425e-05,
+      "all_finite": true
+     },
+     "T4096_all": {
+      "s5_acc": {
+       "mean": 66.67,
+       "std": 23.57,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 66.67,
+       "std": 23.57,
+       "n": 3
+      },
+      "max_unitary_drift": 2.3824541131034493e-05,
+      "all_finite": true
+     }
+    },
+    "ablation_cpqch_no_homotopy": {
+     "params": 32265,
+     "T64_m8": {
+      "s5_acc": {
+       "mean": 1.69,
+       "std": 1.12,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 69.01,
+       "std": 22.4,
+       "n": 3
+      },
+      "max_unitary_drift": 1.5135827197809704e-05,
+      "all_finite": true
+     },
+     "T4096_m8": {
+      "s5_acc": {
+       "mean": 0.8,
+       "std": 0.06,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 48.44,
+       "std": 1.14,
+       "n": 3
+      },
+      "max_unitary_drift": 3.0065401006140746e-05,
+      "all_finite": true
+     },
+     "T4096_all": {
+      "s5_acc": {
+       "mean": 0.8,
+       "std": 0.04,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 50.14,
+       "std": 0.44,
+       "n": 3
+      },
+      "max_unitary_drift": 3.076470238738693e-05,
+      "all_finite": true
+     }
+    }
+   },
+   "coxeter_s5_L16": {
+    "unified_cpqch_homotopy": {
+     "params": 31753,
+     "T64": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 1.841190351115074e-05,
+      "all_finite": true
+     },
+     "T512": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 3.4115862945327535e-05,
+      "all_finite": true
+     },
+     "T4096": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 3.4170741855632514e-05,
+      "all_finite": true
+     },
+     "braid_relator": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 8.336080099979881e-06,
+      "all_finite": true
+     }
+    },
+    "unified_spinor_so5": {
+     "params": 24809,
+     "T64": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 1.6160422092070803e-05,
+      "all_finite": true
+     },
+     "T512": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 3.1349973141914234e-05,
+      "all_finite": true
+     },
+     "T4096": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 3.2628919143462554e-05,
+      "all_finite": true
+     },
+     "braid_relator": {
+      "s5_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "parity_acc": {
+       "mean": 100.0,
+       "std": 0.0,
+       "n": 3
+      },
+      "max_unitary_drift": 6.744123766111443e-06,
+      "all_finite": true
+     }
+    }
+   }
+  },
+  "paper1_main_reference": {
+   "commit": "e6c2a1f",
+   "s5_sparse_m8_T64_m8": {
+    "cpqch_mgh": {
+     "mean": 36.2,
+     "std": 45.13,
+     "n": 3
+    },
+    "spinor_so5": {
+     "mean": 100.0,
+     "std": 0.0,
+     "n": 3
+    }
+   },
+   "coxeter_s5_L16_T64": {
+    "cpqch_mgh": {
+     "mean": 100.0,
+     "std": 0.0,
+     "n": 3
+    },
+    "spinor_so5": {
+     "mean": 42.58,
+     "std": 11.87,
+     "n": 3
+    }
+   }
+  }
+ },
+ "complete": true,
+ "time_capped": false,
+ "any_errors": false
+}

@@ -1,0 +1,262 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allgower and Georg(1990)]{allgower1990numerical}
+Eugene~L. Allgower and Kurt Georg.
+\newblock \emph{Numerical Continuation Methods: An Introduction}, volume~13 of
+  \emph{Springer Series in Computational Mathematics}.
+\newblock Springer-Verlag, 1990.
+\newblock \doi{10.1007/978-3-642-61257-2}.
+
+\bibitem[Arjovsky et~al.(2016)Arjovsky, Shah, and Bengio]{arjovsky2016unitary}
+Martin Arjovsky, Amar Shah, and Yoshua Bengio.
+\newblock Unitary evolution recurrent neural networks.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning (ICML)}, volume~48, pages 1120--1128, 2016.
+
+\bibitem[Artin(1957)]{artin1957geometric}
+Emil Artin.
+\newblock \emph{Geometric Algebra}.
+\newblock Interscience Publishers, 1957.
+
+\bibitem[Barrington(1989)]{barrington1989bounded}
+David~A. Barrington.
+\newblock Bounded-width polynomial-size branching programs recognize exactly
+  those languages in {$\mathrm{NC}^1$}.
+\newblock \emph{Journal of Computer and System Sciences}, 38\penalty0
+  (1):\penalty0 150--164, 1989.
+
+\bibitem[Bengtsson et~al.(2005)Bengtsson, Ericsson, Ku{\'s}, Tadej, and
+  {\.Z}yczkowski]{bengtsson2005birkhoff}
+Ingemar Bengtsson, {\AA}sa Ericsson, Marek Ku{\'s}, Wojciech Tadej, and Karol
+  {\.Z}yczkowski.
+\newblock {Birkhoff's} polytope and unistochastic matrices, {$N = 3$} and {$N =
+  4$}.
+\newblock \emph{Communications in Mathematical Physics}, 259:\penalty0
+  307--324, 2005.
+\newblock arXiv:math/0402325.
+
+\bibitem[Blelloch(1990)]{blelloch1990prefix}
+Guy~E. Blelloch.
+\newblock Prefix sums and their applications.
+\newblock Technical report, School of Computer Science, Carnegie Mellon
+  University, 1990.
+
+\bibitem[Dao and Gu(2024)]{dao2024transformers}
+Tri Dao and Albert Gu.
+\newblock Transformers are {SSMs}: Generalized models and efficient algorithms
+  through structured state space duality.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+\newblock arXiv:2405.21060.
+
+\bibitem[Del{\'e}tang et~al.(2023)Del{\'e}tang, Ruoss, Grau-Moya, Genewein,
+  Wenliang, Catt, Cundy, Hutter, Legg, Veness, and Ortega]{deletang2023neural}
+Gr{\'e}goire Del{\'e}tang, Anian Ruoss, Jordi Grau-Moya, Tim Genewein, Li~Kevin
+  Wenliang, Elliot Catt, Chris Cundy, Marcus Hutter, Shane Legg, Joel Veness,
+  and Pedro~A. Ortega.
+\newblock Neural networks and the {Chomsky} hierarchy.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2207.02098.
+
+\bibitem[Fulton and Harris(1991)]{fulton1991representation}
+William Fulton and Joe Harris.
+\newblock \emph{Representation Theory: A First Course}, volume 129 of
+  \emph{Graduate Texts in Mathematics}.
+\newblock Springer-Verlag, 1991.
+
+\bibitem[Goulart(2026)]{goulart2026gauge}
+Thiago Maceno~Rocha Goulart.
+\newblock Gauge-free projective holonomy scans for non-solvable state tracking
+  and exact premise surgery.
+\newblock Zenodo Preprint, \url{https://doi.org/10.5281/zenodo.25805881},
+  December 2026.
+\newblock Concept DOI: 10.5281/zenodo.25805880.
+
+\bibitem[Grazzi et~al.(2025)Grazzi, Siems, Franke, Zela, Hutter, and
+  Pontil]{grazzi2025unlocking}
+Riccardo Grazzi, Julien Siems, J{\"o}rg Franke, Arber Zela, Frank Hutter, and
+  Massimiliano Pontil.
+\newblock Unlocking state-tracking in linear {RNNs} through negative
+  eigenvalues.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2411.12537.
+
+\bibitem[Gu and Dao(2024)]{gu2024mamba}
+Albert Gu and Tri Dao.
+\newblock Mamba: Linear-time sequence modeling with selective state spaces.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2024.
+\newblock arXiv:2312.00752.
+
+\bibitem[Gu et~al.(2022)Gu, Goel, and R{\'e}]{gu2022efficiently}
+Albert Gu, Karan Goel, and Christopher R{\'e}.
+\newblock Efficiently modeling long sequences with structured state spaces.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+\newblock arXiv:2111.00396.
+
+\bibitem[Higham(2008)]{higham2008functions}
+Nicholas~J. Higham.
+\newblock \emph{Functions of Matrices: Theory and Computation}.
+\newblock Society for Industrial and Applied Mathematics (SIAM), Philadelphia,
+  PA, 2008.
+\newblock \doi{10.1137/1.9780898717778}.
+
+\bibitem[Hoffman and Humphreys(1992)]{hoffman1992projective}
+P.~N. Hoffman and J.~F. Humphreys.
+\newblock \emph{Projective Representations of the Symmetric Groups:
+  {$Q$}-Functions and Shifted Tableaux}.
+\newblock Oxford Mathematical Monographs. Clarendon Press, 1992.
+
+\bibitem[Horn(1954)]{horn1954doubly}
+Alfred Horn.
+\newblock Doubly stochastic matrices and the diagonal of a rotation matrix.
+\newblock \emph{American Journal of Mathematics}, 76\penalty0 (3):\penalty0
+  620--630, 1954.
+
+\bibitem[Humphreys(1990)]{humphreys1990reflection}
+James~E. Humphreys.
+\newblock \emph{Reflection Groups and {Coxeter} Groups}, volume~29 of
+  \emph{Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, 1990.
+
+\bibitem[Krohn and Rhodes(1965)]{krohn1965algebraic}
+Kenneth Krohn and John Rhodes.
+\newblock Algebraic theory of machines. {I}. prime decomposition theorem for
+  finite semigroups and machines.
+\newblock \emph{Transactions of the American Mathematical Society},
+  116:\penalty0 450--464, 1965.
+
+\bibitem[Lezcano-Casado and Mart{\'i}nez-Rubio(2019)]{lezcano2019cheap}
+Mario Lezcano-Casado and David Mart{\'i}nez-Rubio.
+\newblock Cheap orthogonal constraints in neural networks: A simple
+  parametrization of the orthogonal and unitary group.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning (ICML)}, volume~97, pages 3794--3803, 2019.
+\newblock arXiv:1901.08428.
+
+\bibitem[Liu et~al.(2023)Liu, Ash, Goel, Krishnamurthy, and
+  Zhang]{liu2023transformers}
+Bingbin Liu, Jordan~T. Ash, Surbhi Goel, Akshay Krishnamurthy, and Cyril Zhang.
+\newblock Transformers learn shortcuts to automata.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2210.10749.
+
+\bibitem[Locatello et~al.(2020)Locatello, Weissenborn, Unterthiner, Mahendran,
+  Heigold, Uszkoreit, Dosovitskiy, and Kipf]{locatello2020object}
+Francesco Locatello, Dirk Weissenborn, Thomas Unterthiner, Aravindh Mahendran,
+  Georg Heigold, Jakob Uszkoreit, Alexey Dosovitskiy, and Thomas Kipf.
+\newblock Object-centric learning with slot attention.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, 2020.
+\newblock arXiv:2006.15055.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019decoupled}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+\newblock arXiv:1711.05101.
+
+\bibitem[Martins and Astudillo(2016)]{martins2016from}
+Andr{\'e} F.~T. Martins and Ram{\'o}n~Fern{\'a}ndez Astudillo.
+\newblock From softmax to sparsemax: A sparse model of attention and
+  multi-label classification.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning (ICML)}, 2016.
+
+\bibitem[Merrill and Sabharwal(2023)]{merrill2023parallelism}
+William Merrill and Ashish Sabharwal.
+\newblock The parallelism tradeoff: Limitations of log-precision transformers.
+\newblock \emph{Transactions of the Association for Computational Linguistics
+  (TACL)}, 11:\penalty0 531--545, 2023.
+
+\bibitem[Merrill et~al.(2024)Merrill, Petty, and
+  Sabharwal]{merrill2024illusion}
+William Merrill, Jackson Petty, and Ashish Sabharwal.
+\newblock The illusion of state in state-space models.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, 2024.
+\newblock arXiv:2404.08819.
+
+\bibitem[Nakatsukasa et~al.(2010)Nakatsukasa, Bai, and
+  Gygi]{nakatsukasa2010optimizing}
+Yuji Nakatsukasa, Zhaojun Bai, and Fran{\c{c}}ois Gygi.
+\newblock Optimizing {Halley's} iteration for computing the matrix polar
+  decomposition.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 31\penalty0
+  (5):\penalty0 2700--2720, 2010.
+\newblock \doi{10.1137/090774999}.
+
+\bibitem[Sagan(2001)]{sagan2001symmetric}
+Bruce~E. Sagan.
+\newblock \emph{The Symmetric Group: Representations, Combinatorial Algorithms,
+  and Symmetric Functions}, volume 203 of \emph{Graduate Texts in Mathematics}.
+\newblock Springer-Verlag, 2nd edition, 2001.
+
+\bibitem[Sarrof et~al.(2024)Sarrof, Veitsman, and Hahn]{sarrof2024expressive}
+Yash Sarrof, Yana Veitsman, and Michael Hahn.
+\newblock The expressive capacity of state space models: A formal language
+  perspective.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~37, 2024.
+\newblock arXiv:2405.17394.
+
+\bibitem[Shazeer(2020)]{shazeer2020glu}
+Noam Shazeer.
+\newblock {GLU} variants improve transformer.
+\newblock arXiv:2002.05202, 2020.
+
+\bibitem[Siems et~al.(2025)Siems, Carstensen, Zela, Hutter, Pontil, and
+  Grazzi]{siems2025deltaproduct}
+Julien Siems, Timur Carstensen, Arber Zela, Frank Hutter, Massimiliano Pontil,
+  and Riccardo Grazzi.
+\newblock {DeltaProduct}: Improving state-tracking in linear {RNNs} via
+  {Householder} products.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025.
+\newblock arXiv:2502.10297.
+
+\bibitem[Su et~al.(2024)Su, Ahmed, Lu, Pan, Bo, and Liu]{su2024roformer}
+Jianlin Su, Murtadha Ahmed, Yu~Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu.
+\newblock {RoFormer}: Enhanced transformer with rotary position embedding.
+\newblock \emph{Neurocomputing}, 568:\penalty0 127063, 2024.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Yang et~al.(2024)Yang, Wang, Zhang, Shen, and
+  Kim]{yang2024parallelizing}
+Songlin Yang, Bailin Wang, Yu~Zhang, Yikang Shen, and Yoon Kim.
+\newblock Parallelizing linear transformers with the delta rule over sequence
+  length.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+\newblock arXiv:2406.06484.
+
+\bibitem[Yang et~al.(2025)Yang, Kautz, and Hatamizadeh]{yang2025gated}
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh.
+\newblock Gated delta networks: Improving {Mamba2} with delta rule.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2412.06464.
+
+\bibitem[Zhang and Sennrich(2019)]{zhang2019root}
+Biao Zhang and Rico Sennrich.
+\newblock Root mean square layer normalization.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2019.
+
+\end{thebibliography}
